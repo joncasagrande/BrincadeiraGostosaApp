@@ -17,6 +17,12 @@ dependencies {
 
     implementation(libs.compose.uiToolingPreview)
     debugImplementation(libs.compose.uiTooling)
+
+    implementation(libs.navigation3.browser )
+
+    implementation(libs.androidx.navigation.compose)
+
+
 }
 
 android {
