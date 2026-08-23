@@ -18,6 +18,11 @@ kotlin {
             isStatic = true
         }
     }
+    sourceSets {
+        commonMain.dependencies {
+            implementation(compose.components.resources)
+        }
+    }
     
     android {
        namespace = "com.joncasagrande.brincadeirasgostosas.shared"

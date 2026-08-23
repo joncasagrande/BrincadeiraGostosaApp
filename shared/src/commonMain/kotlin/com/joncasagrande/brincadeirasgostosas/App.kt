@@ -6,6 +6,7 @@ import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.joncasagrande.brincadeirasgostosas.navigation.RootComponent
 import com.joncasagrande.brincadeirasgostosas.ui.HomeScreen
+import com.joncasagrande.brincadeirasgostosas.ui.PlayerScreen
 import com.joncasagrande.brincadeirasgostosas.ui.SettingsScreen
 
 @Composable
@@ -21,6 +22,9 @@ fun App(root: RootComponent) {
                 }
                 is RootComponent.Child.Settings -> {
                     SettingsScreen(instance.component)
+                }
+                is RootComponent.Child.Players -> {
+                    PlayerScreen( instance.component)
                 }
                 else -> {
                     // Handle other child components if needed

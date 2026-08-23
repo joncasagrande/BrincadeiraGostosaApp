@@ -5,6 +5,7 @@ import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.pushNew
+import com.joncasagrande.brincadeirasgostosas.model.Player
 import kotlinx.serialization.Serializable
 
 class RootComponent(
@@ -13,6 +14,7 @@ class RootComponent(
 
     private val navigation = StackNavigation<Configuration>()
 
+    private val listPlayer = mutableSetOf<Player>()
     val childStack = childStack(
         source = navigation,
         serializer = Configuration.serializer(),
@@ -39,10 +41,19 @@ class RootComponent(
                 SettingsComponent(
                     componentContext = context,
                     onBackClick = { navigation.pop() },
-                    onNavigateSettings = { navigation.pop() },
+                    onPlayerClick = { navigation.pushNew(Configuration.Players) },
                     onChallengesClick = { navigation.pop() },
                     onTimerClick = { navigation.pop() },
                     onResetClick = { navigation.pop() },
+                )
+            )
+
+            is Configuration.Players -> Child.Players(
+                PlayerComponent(
+                    componentContext = context,
+                    onBackClick = { navigation.pop() },
+                    onAddClick = { player -> listPlayer.add(player) },
+                    onRemoveClick = { player -> listPlayer.remove(player) }
                 )
             )
 
@@ -59,6 +70,7 @@ class RootComponent(
     sealed class Child {
         class Home(val component: HomeComponent) : Child()
         class Settings(val component: SettingsComponent) : Child()
+        class Players(val component: PlayerComponent) : Child()
         //class Play(val component: PlayComponent) : Child()
     }
 
@@ -71,7 +83,10 @@ class RootComponent(
         @Serializable
         data object Settings : Configuration()
 
-       /* @Serializable
-        data object Play : Configuration()*/
+        @Serializable
+        data object Players : Configuration()
+
+        /* @Serializable
+         data object Play : Configuration()*/
     }
 }
