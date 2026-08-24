@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.events.HomeEvents
 import com.joncasagrande.brincadeirasgostosas.navigation.HomeComponent
 
@@ -39,7 +40,7 @@ private fun HomeView(
         Button(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(all = DEFAULT_PADDING),
             onClick = { onPlayClick() }) {
             Text("Play Game")
         }
@@ -47,7 +48,7 @@ private fun HomeView(
         Button(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(all = DEFAULT_PADDING),
             onClick = { onSettingsClick() }) {
             Text("Settings")
         }

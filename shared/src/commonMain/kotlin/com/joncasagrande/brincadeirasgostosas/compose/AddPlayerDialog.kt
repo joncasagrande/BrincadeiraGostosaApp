@@ -49,7 +49,7 @@ fun AddItemDialog(
                 DropdownField(
                     label = "Gender",
                     value = genderOption,
-                    options = gender.map { it.getGenderString() },
+                    options = gender.map { it.description },
                     onOptionSelected = { genderOption = it }
                 )
             }

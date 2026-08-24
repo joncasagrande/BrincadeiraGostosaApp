@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.model.Player
 
 
@@ -24,7 +25,7 @@ fun PlayerItem(player: Player, onCheckedChange: (checked: Boolean) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onCheckedChange(!player.isActive) }
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = DEFAULT_PADDING, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(
@@ -42,7 +43,7 @@ fun PlayerItem(player: Player, onCheckedChange: (checked: Boolean) -> Unit) {
             )
         }
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(DEFAULT_PADDING))
 
         Switch(
             checked = player.isActive,

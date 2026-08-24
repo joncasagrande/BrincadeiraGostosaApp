@@ -51,10 +51,15 @@ class RootComponent(
             is Configuration.Players -> Child.Players(
                 PlayerComponent(
                     componentContext = context,
+                    listPlayers = listPlayer.toMutableList(),
                     onBackClick = { navigation.pop() },
-                    onAddClick = { player -> listPlayer.add(player) },
-                    onRemoveClick = { player -> listPlayer.remove(player) }
-                )
+                    onAddClick = { player ->
+                        listPlayer.add(player)
+                    },
+                    onRemoveClick = { player ->
+                        listPlayer.remove(player)
+                    }
+                ), listPlayers = listPlayer.toMutableList()
             )
 
             /*is Configuration.Play -> Child.Play(
@@ -70,8 +75,9 @@ class RootComponent(
     sealed class Child {
         class Home(val component: HomeComponent) : Child()
         class Settings(val component: SettingsComponent) : Child()
-        class Players(val component: PlayerComponent) : Child()
+        class Players(val component: PlayerComponent, val listPlayers: MutableList<Player>) : Child()
         //class Play(val component: PlayComponent) : Child()
+        class Challenges(val component: ChallengesComponent) : Child()
     }
 
 
@@ -86,7 +92,11 @@ class RootComponent(
         @Serializable
         data object Players : Configuration()
 
-        /* @Serializable
+
+        /*@Serializable
+        data object Challenges : Configuration()
+
+         @Serializable
          data object Play : Configuration()*/
     }
 }

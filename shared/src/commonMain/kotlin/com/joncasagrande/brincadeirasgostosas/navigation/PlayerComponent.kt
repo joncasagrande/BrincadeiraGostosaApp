@@ -8,6 +8,7 @@ import com.joncasagrande.brincadeirasgostosas.model.Player
 
 class PlayerComponent(
     componentContext: ComponentContext,
+    val listPlayers: MutableList<Player>,
     val onBackClick: () -> Unit,
     val onAddClick: (Player) -> Unit,
     val onRemoveClick: (Player) -> Unit,
@@ -15,6 +16,7 @@ class PlayerComponent(
 
     private var _player = MutableValue<Player>(Player.EMPTY_PLAYER)
     val playerState: Value<Player> = _player
+
     fun onEvent(event: PlayerEvents) {
         when (event) {
             PlayerEvents.onBackClick -> onBackClick()

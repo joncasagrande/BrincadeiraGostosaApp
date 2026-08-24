@@ -1,4 +1,5 @@
 package com.joncasagrande.brincadeirasgostosas
+
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,16 +17,23 @@ fun App(root: RootComponent) {
         Children(
             stack = childStack,
         ) { child ->
-            when(val instance = child.instance) {
+            when (val instance = child.instance) {
                 is RootComponent.Child.Home -> {
                     HomeScreen(instance.component)
                 }
+
                 is RootComponent.Child.Settings -> {
                     SettingsScreen(instance.component)
                 }
+
                 is RootComponent.Child.Players -> {
-                    PlayerScreen( instance.component)
+                    PlayerScreen(playerList = instance.listPlayers, instance.component)
                 }
+                /*is RootComponent.Child.Challenges -> {
+                    ChallengeScreen(instance.component)
+                    // PlayerScreen(playerList = instance.listPlayers, instance.component)
+                }*/
+
                 else -> {
                     // Handle other child components if needed
                 }

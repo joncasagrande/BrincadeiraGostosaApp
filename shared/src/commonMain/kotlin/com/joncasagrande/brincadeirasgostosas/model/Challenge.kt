@@ -1,0 +1,24 @@
+package com.joncasagrande.brincadeirasgostosas.model
+
+import androidx.compose.ui.graphics.Color
+
+data class Challenge(
+    val id: String,
+    val allowSelf: Boolean,
+    val text: String,
+    val category: Categories,
+    val actorGender: String,
+    val targetGender: String,
+    val weight: Long,
+) {
+    fun getTagList(): List<String> {
+        val tags = mutableListOf<String>()
+        if (category.description.isNotEmpty()) tags.add(category.description)
+        if (targetGender.isNotEmpty()) tags.add(targetGender)
+        return tags
+    }
+
+    fun getChallengeColor(): Color {
+        return category.color
+    }
+}

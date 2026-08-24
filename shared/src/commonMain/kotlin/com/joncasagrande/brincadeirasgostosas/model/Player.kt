@@ -11,7 +11,7 @@ data class Player(
 ) {
 
     fun getSubtitleString(): String {
-        return "${orientation.getOrientationString()} - ${gender.getGenderString()}"
+        return "${orientation.getOrientationString()} - ${gender.description}"
     }
     companion object {
         val EMPTY_PLAYER = Player(

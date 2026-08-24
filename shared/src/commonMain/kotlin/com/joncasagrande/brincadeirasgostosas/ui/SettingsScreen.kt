@@ -16,7 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.events.ConfigEvents
 import com.joncasagrande.brincadeirasgostosas.navigation.SettingsComponent
 
@@ -68,21 +68,21 @@ private fun SettingsView(
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(all = 16.dp),
+                    .padding(all = DEFAULT_PADDING),
                 onClick = { onPlayerClick() }) {
                 Text("Players")
             }
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(all = 16.dp),
+                    .padding(all = DEFAULT_PADDING),
                 onClick = { onChallengesClick() }) {
                 Text("Challenges")
             }
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(all = 16.dp),
+                    .padding(all = DEFAULT_PADDING),
                 onClick = { onTimerClick() }) {
                 Text("Timer")
             }
@@ -90,7 +90,7 @@ private fun SettingsView(
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(all = 16.dp),
+                    .padding(all = DEFAULT_PADDING),
                 onClick = { onResetClick() }) {
                 Text("Reset")
             }

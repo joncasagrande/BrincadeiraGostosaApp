@@ -14,7 +14,6 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -25,14 +24,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.joncasagrande.brincadeirasgostosas.compose.AddItemDialog
 import com.joncasagrande.brincadeirasgostosas.compose.PlayerItem
+import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.model.Gender
 import com.joncasagrande.brincadeirasgostosas.model.Orientation
 import com.joncasagrande.brincadeirasgostosas.model.Player
 import com.joncasagrande.brincadeirasgostosas.navigation.PlayerComponent
 
 @Composable
-fun PlayerScreen(component: PlayerComponent) {
+fun PlayerScreen(playerList: MutableList<Player>, component: PlayerComponent) {
     PlayerView(
+        playerList,
         onBackClick = { component.onBackClick() },
         onAddPlayer = { component.onAddClick(it) },
         onDeletePlayer = { component.onRemoveClick(it) }
@@ -41,11 +42,11 @@ fun PlayerScreen(component: PlayerComponent) {
 
 @Composable
 private fun PlayerView(
+    playerList: MutableList<Player>,
     onBackClick: () -> Unit,
     onAddPlayer: (Player) -> Unit,
     onDeletePlayer: (Player) -> Unit,
 ) {
-    val listPlayers = mutableStateListOf<Player>()
 
     var showAddDialog by remember { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
@@ -70,7 +71,11 @@ private fun PlayerView(
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                    .padding(
+                        start = DEFAULT_PADDING,
+                        end = DEFAULT_PADDING,
+                        bottom = DEFAULT_PADDING
+                    ),
                 onClick = {
                     showAddDialog = true
                 }
@@ -87,17 +92,17 @@ private fun PlayerView(
             verticalArrangement = Arrangement.Center
         ) {
 
-            if(listPlayers.isEmpty()){
+            if (playerList.isEmpty()) {
                 item {
                     Text(
                         text = "No Players Added Yet",
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(16.dp),
+                            .padding(DEFAULT_PADDING),
                     )
                 }
             }
-            items(listPlayers) { player ->
+            items(playerList) { player ->
                 PlayerItem(
                     player = player,
                     onCheckedChange = { player.isActive = it }
@@ -110,8 +115,9 @@ private fun PlayerView(
                     showAddDialog = false
                 },
                 onAdd = { name, orientation, gender ->
-                    val newPlayer = Player(name, Orientation.from(orientation), Gender.from(gender), true)
-                    listPlayers.add(newPlayer)
+                    val newPlayer =
+                        Player(name, Orientation.from(orientation), Gender.from(gender), true)
+                    playerList.add(newPlayer)
                     onAddPlayer(newPlayer)
                 }
             )
@@ -123,6 +129,9 @@ private fun PlayerView(
 @Composable
 fun PlayerScreenPreview() {
     PlayerView(
+        playerList = mutableListOf(
+            Player("Player 1", Orientation.HETEROSEXUAL, Gender.MALE, true)
+        ),
         onBackClick = {},
         onAddPlayer = {},
         onDeletePlayer = {}

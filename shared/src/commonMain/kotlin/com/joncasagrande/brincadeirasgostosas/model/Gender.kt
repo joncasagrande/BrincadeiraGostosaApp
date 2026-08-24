@@ -1,16 +1,9 @@
 package com.joncasagrande.brincadeirasgostosas.model
 
-enum class Gender {
-    MALE, FEMALE;
-
-    fun getGenderString(): String {
-        return when (this) {
-            MALE -> "Male"
-            FEMALE -> "Female"
-        }
-    }
+enum class Gender(val description: String) {
+    MALE("Male"), FEMALE("Female");
 
     companion object {
-        fun from(gender: String): Gender = requireNotNull(entries.find { it.getGenderString() == gender }) { "No Gender with value $gender" }
+        fun from(gender: String): Gender = requireNotNull(entries.find { it.description == gender }) { "No Gender with value $gender" }
     }
 }
