@@ -51,6 +51,7 @@ kotlin {
             implementation(libs.compose.uiTooling)
             implementation(libs.decompose)
             implementation(libs.decompose.extensio.android)
+            implementation(libs.ktor.client.okhttp)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -65,6 +66,11 @@ kotlin {
             implementation(libs.decompose.extensions.compose)
             implementation(libs.decompose.context)
             implementation(libs.kotlinx.serialization.json)
+
+            implementation(libs.bundles.ktor)
+        }
+        nativeMain.dependencies {
+            implementation(libs.ktor.client.darwin)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

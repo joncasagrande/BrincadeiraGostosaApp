@@ -76,8 +76,10 @@ class RootComponent(
         class Home(val component: HomeComponent) : Child()
         class Settings(val component: SettingsComponent) : Child()
         class Players(val component: PlayerComponent, val listPlayers: MutableList<Player>) : Child()
-        //class Play(val component: PlayComponent) : Child()
+
         class Challenges(val component: ChallengesComponent) : Child()
+
+        //class Play(val component: PlayComponent) : Child()
     }
 
 
