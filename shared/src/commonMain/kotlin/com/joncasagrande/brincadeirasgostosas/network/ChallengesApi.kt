@@ -12,9 +12,7 @@ import kotlinx.serialization.SerializationException
 
 class ChallengesApi(
     private val httpClient: HttpClient
-
 ) {
-
     suspend fun censorWords(url: String ): RequestResult<List<Challenge>, NetworkError> {
         val response = try {
             httpClient.get(
