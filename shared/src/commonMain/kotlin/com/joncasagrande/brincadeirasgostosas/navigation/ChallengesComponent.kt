@@ -21,8 +21,11 @@ class ChallengesComponent(
     fun onEvent(event: ChallengeEvents) {
         when (event) {
             ChallengeEvents.onBackClick -> onBackClick()
-            ChallengeEvents.onAddClick -> {} // onAddClick()
-            ChallengeEvents.onDeleteClick -> {} // onRemoveClick()
+            is ChallengeEvents.onAddClick -> {
+
+
+            }
+            is ChallengeEvents.onRemoveClick -> TODO()
         }
     }
 

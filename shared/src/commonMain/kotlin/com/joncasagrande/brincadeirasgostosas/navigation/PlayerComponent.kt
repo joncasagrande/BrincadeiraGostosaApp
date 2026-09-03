@@ -24,7 +24,6 @@ class PlayerComponent(
                 _player.value = event.player
             }
             is PlayerEvents.onRemovePlayer -> {
-                _player.value = event.player
             }
         }
     }
