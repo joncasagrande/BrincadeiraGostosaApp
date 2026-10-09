@@ -102,7 +102,7 @@ fun PlayerScreen(component: PlayerComponent) {
             items(playerList) { player ->
                 PlayerItem(
                     player = player,
-                    onCheckedChange = { player.isActive.value = it }
+                    onCheckedChange = { component.setPlayerActive(player, it) }
                 )
             }
         }

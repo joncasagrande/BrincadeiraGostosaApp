@@ -8,6 +8,7 @@ import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.joncasagrande.brincadeirasgostosas.model.Challenge
+import com.joncasagrande.brincadeirasgostosas.model.GameDataStore
 import com.joncasagrande.brincadeirasgostosas.model.loadBundledChallenges
 import com.joncasagrande.brincadeirasgostosas.model.Player
 import kotlinx.serialization.Serializable
@@ -18,7 +19,8 @@ class RootComponent(
 
     private val navigation = StackNavigation<Configuration>()
 
-    private val listPlayer = mutableSetOf<Player>()
+    private val dataStore = GameDataStore()
+    private val listPlayer = dataStore.loadPlayers().toMutableList()
     private var nextActorIndex = 0
     private val _challenges = MutableValue<List<Challenge>>(emptyList())
     val challenges: Value<List<Challenge>> = _challenges
@@ -26,7 +28,12 @@ class RootComponent(
 
     suspend fun preloadChallenges() {
         if (!challengesPreloaded) {
-            _challenges.value = loadBundledChallenges()
+            val storedChallenges = dataStore.loadChallenges()
+            val challenges = storedChallenges ?: loadBundledChallenges()
+            _challenges.value = challenges
+            if (storedChallenges == null) {
+                dataStore.saveChallenges(challenges)
+            }
             challengesPreloaded = true
         }
     }
@@ -69,10 +76,15 @@ class RootComponent(
                     initialPlayers = listPlayer.toList(),
                     onBackClick = { navigation.pop() },
                     onAddClick = { player ->
-                        listPlayer.add(player)
+                        if (player !in listPlayer) listPlayer.add(player)
+                        dataStore.savePlayers(listPlayer)
                     },
                     onRemoveClick = { player ->
                         listPlayer.remove(player)
+                        dataStore.savePlayers(listPlayer)
+                    },
+                    onPlayerUpdated = {
+                        dataStore.savePlayers(listPlayer)
                     }
                 )
             )
@@ -82,11 +94,13 @@ class RootComponent(
                     componentContext = context,
                     challengeState = challenges,
                     onBackClick = { navigation.pop() },
-                    onAddClick = { player ->
-                        listPlayer.add(player)
+                    onAddClick = { challenge ->
+                        _challenges.value = _challenges.value + challenge
+                        dataStore.saveChallenges(_challenges.value)
                     },
-                    onRemoveClick = { player ->
-                        listPlayer.remove(player)
+                    onRemoveClick = { challenge ->
+                        _challenges.value = _challenges.value - challenge
+                        dataStore.saveChallenges(_challenges.value)
                     }
                 ),
                 mutableListOf()

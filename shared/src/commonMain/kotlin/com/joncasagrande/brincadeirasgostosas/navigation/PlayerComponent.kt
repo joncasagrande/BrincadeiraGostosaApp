@@ -12,6 +12,7 @@ class PlayerComponent(
     val onBackClick: () -> Unit,
     val onAddClick: (Player) -> Unit,
     val onRemoveClick: (Player) -> Unit,
+    val onPlayerUpdated: (Player) -> Unit = {},
 ) : ComponentContext by componentContext {
 
     private val _players = MutableValue(initialPlayers)
@@ -20,17 +21,25 @@ class PlayerComponent(
     fun addPlayer(player: Player) {
         if (player !in _players.value) {
             _players.value = _players.value + player
+            onAddClick(player)
         }
-        onAddClick(player)
+    }
+
+    fun removePlayer(player: Player) {
+        _players.value = _players.value - player
+        onRemoveClick(player)
+    }
+
+    fun setPlayerActive(player: Player, isActive: Boolean) {
+        player.isActive.value = isActive
+        onPlayerUpdated(player)
     }
 
     fun onEvent(event: PlayerEvents) {
         when (event) {
             PlayerEvents.onBackClick -> onBackClick()
             is PlayerEvents.onAddPlayer -> addPlayer(event.player)
-            is PlayerEvents.onRemovePlayer -> {
-                _players.value -= event.player
-            }
+            is PlayerEvents.onRemovePlayer -> removePlayer(event.player)
         }
     }
 }

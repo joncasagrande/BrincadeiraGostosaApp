@@ -66,6 +66,7 @@ kotlin {
             implementation(libs.decompose.extensions.compose)
             implementation(libs.decompose.context)
             implementation(libs.kotlinx.serialization.json)
+            implementation(libs.multiplatform.settings.no.arg)
 
             implementation(libs.bundles.ktor)
         }

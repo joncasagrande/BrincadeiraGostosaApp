@@ -2,9 +2,7 @@ package com.joncasagrande.brincadeirasgostosas.model
 
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
-import kotlinx.serialization.Serializable
 
-@Serializable
 data class Player(
     val name: String,
     val orientation: Orientation,

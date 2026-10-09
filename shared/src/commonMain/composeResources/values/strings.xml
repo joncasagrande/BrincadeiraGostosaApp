@@ -28,4 +28,11 @@
     <string name="orientation_bisexual">Bisexual</string>
     <string name="gender_male">Male</string>
     <string name="gender_female">Female</string>
+    <string name="challenge_text">Challenge text</string>
+    <string name="category">Category</string>
+    <string name="actor_gender">Actor gender</string>
+    <string name="target_gender">Target gender</string>
+    <string name="allow_self">Allow self-target</string>
+    <string name="weight">Weight</string>
+    <string name="gender_any">Any</string>
 </resources>
