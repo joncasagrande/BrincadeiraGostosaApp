@@ -1,6 +1,5 @@
 package com.joncasagrande.brincadeirasgostosas
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
@@ -18,7 +17,7 @@ fun App(root: RootComponent) {
     LaunchedEffect(root) {
         root.preloadChallenges()
     }
-    MaterialTheme {
+    BrincadeirasGostosasTheme {
         val childStack by root.childStack.subscribeAsState()
         Children(
             stack = childStack,

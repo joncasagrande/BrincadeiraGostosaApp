@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,28 +34,31 @@ private fun HomeView(
     onPlayClick: () -> Unit,
     onSettingsClick: () -> Unit
 ){
-    Column(
-        modifier = Modifier
-            .fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(stringResource(Res.string.app_name))
-
-        Button(
+    Scaffold { paddingValues ->
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(all = DEFAULT_PADDING),
-            onClick = { onPlayClick() }) {
-            Text(stringResource(Res.string.play_game))
-        }
+                .fillMaxSize()
+                .padding(paddingValues),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(stringResource(Res.string.app_name))
 
-        Button(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(all = DEFAULT_PADDING),
-            onClick = { onSettingsClick() }) {
-            Text(stringResource(Res.string.settings))
+            Button(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(all = DEFAULT_PADDING),
+                onClick = { onPlayClick() }) {
+                Text(stringResource(Res.string.play_game))
+            }
+
+            Button(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(all = DEFAULT_PADDING),
+                onClick = { onSettingsClick() }) {
+                Text(stringResource(Res.string.settings))
+            }
         }
     }
 }

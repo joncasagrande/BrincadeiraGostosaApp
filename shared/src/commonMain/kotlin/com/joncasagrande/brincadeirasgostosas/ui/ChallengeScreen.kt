@@ -45,7 +45,6 @@ fun ChallengeScreen(component: ChallengesComponent) {
         // snackbarHost = snackBarHost,
         modifier =
             Modifier
-                .padding(bottom = 48.dp)
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             MediumTopAppBar(

@@ -49,7 +49,6 @@ fun PlayerScreen(component: PlayerComponent) {
         // snackbarHost = snackBarHost,
         modifier =
             Modifier
-                .padding(bottom = 48.dp)
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             MediumTopAppBar(
