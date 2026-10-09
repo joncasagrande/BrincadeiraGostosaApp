@@ -16,6 +16,7 @@ material3 = "1.11.0-alpha07"
 
 decompose = "3.4.0"
 kotlinxSerializationJson = "1.6.1"
+multiplatformSettings = "1.3.0"
 
 
 ktor = "2.3.12"
@@ -45,6 +46,7 @@ decompose-extensions-compose= { module = "com.arkivanov.decompose:extensions-com
 decompose-context= { module = "com.arkivanov.decompose:jetpack-component-context", version.ref = "decompose" }
 decompose-extensio-android= { module = "com.arkivanov.decompose:extensions-android", version.ref = "decompose" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+multiplatform-settings-no-arg = { module = "com.russhwolf:multiplatform-settings-no-arg", version.ref = "multiplatformSettings" }
 
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }

@@ -28,4 +28,11 @@
     <string name="orientation_bisexual">Bissexual</string>
     <string name="gender_male">Masculino</string>
     <string name="gender_female">Feminino</string>
+    <string name="challenge_text">Texto do desafio</string>
+    <string name="category">Categoria</string>
+    <string name="actor_gender">Gênero de quem faz</string>
+    <string name="target_gender">Gênero de quem recebe</string>
+    <string name="allow_self">Permitir auto direcionamento</string>
+    <string name="weight">Peso</string>
+    <string name="gender_any">Qualquer</string>
 </resources>

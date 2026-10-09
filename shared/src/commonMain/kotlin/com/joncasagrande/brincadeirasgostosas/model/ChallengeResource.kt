@@ -2,6 +2,7 @@ package com.joncasagrande.brincadeirasgostosas.model
 
 import brincadeirasgostosas.shared.generated.resources.Res
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 
 private val challengeJson = Json {
