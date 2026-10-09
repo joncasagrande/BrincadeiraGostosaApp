@@ -7,8 +7,21 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import brincadeirasgostosas.shared.generated.resources.Res
+import brincadeirasgostosas.shared.generated.resources.add
+import brincadeirasgostosas.shared.generated.resources.add_player
+import brincadeirasgostosas.shared.generated.resources.cancel
+import brincadeirasgostosas.shared.generated.resources.gender
+import brincadeirasgostosas.shared.generated.resources.gender_female
+import brincadeirasgostosas.shared.generated.resources.gender_male
+import brincadeirasgostosas.shared.generated.resources.name
+import brincadeirasgostosas.shared.generated.resources.orientation
+import brincadeirasgostosas.shared.generated.resources.orientation_bisexual
+import brincadeirasgostosas.shared.generated.resources.orientation_heterosexual
+import brincadeirasgostosas.shared.generated.resources.orientation_homosexual
 import com.joncasagrande.brincadeirasgostosas.model.Gender
 import com.joncasagrande.brincadeirasgostosas.model.Orientation
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AddItemDialog(
@@ -16,16 +29,23 @@ fun AddItemDialog(
     onAdd: (String, String, String) -> Unit,
 ) {
     var name by remember { mutableStateOf("") }
-    var orientationOption by remember { mutableStateOf("") }
-    var genderOption by remember { mutableStateOf("") }
+    var orientationOption by remember { mutableStateOf<Orientation?>(null) }
+    var genderOption by remember { mutableStateOf<Gender?>(null) }
 
-    val orientation = Orientation.entries
-    val gender = Gender.entries
+    val orientationOptions = listOf(
+        stringResource(Res.string.orientation_heterosexual),
+        stringResource(Res.string.orientation_homosexual),
+        stringResource(Res.string.orientation_bisexual)
+    )
+    val genderOptions = listOf(
+        stringResource(Res.string.gender_male),
+        stringResource(Res.string.gender_female)
+    )
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text("Add Player")
+            Text(stringResource(Res.string.add_player))
         },
         text = {
             Column(
@@ -34,42 +54,50 @@ fun AddItemDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Name") },
+                    label = { Text(stringResource(Res.string.name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
 
                 DropdownField(
-                    label = "Orientation",
-                    value = orientationOption,
-                    options = orientation.map { it.getOrientationString() },
-                    onOptionSelected = { orientationOption = it }
+                    label = stringResource(Res.string.orientation),
+                    value = orientationOption?.let { orientationOptions[Orientation.entries.indexOf(it)] }.orEmpty(),
+                    options = orientationOptions,
+                    onOptionSelected = { selected ->
+                        orientationOption = Orientation.entries.getOrNull(orientationOptions.indexOf(selected))
+                    }
                 )
 
                 DropdownField(
-                    label = "Gender",
-                    value = genderOption,
-                    options = gender.map { it.description },
-                    onOptionSelected = { genderOption = it }
+                    label = stringResource(Res.string.gender),
+                    value = genderOption?.let { genderOptions[Gender.entries.indexOf(it)] }.orEmpty(),
+                    options = genderOptions,
+                    onOptionSelected = { selected ->
+                        genderOption = Gender.entries.getOrNull(genderOptions.indexOf(selected))
+                    }
                 )
             }
         },
         confirmButton = {
             Button(
                 onClick = {
-                    onAdd(name, orientationOption, genderOption)
+                    orientationOption?.let { orientation ->
+                        genderOption?.let { gender ->
+                            onAdd(name, orientation.getOrientationString(), gender.description)
+                        }
+                    }
                     onDismiss()
                 },
                 enabled = name.isNotBlank() &&
-                        orientationOption.isNotBlank() &&
-                        genderOption.isNotBlank()
+                        orientationOption != null &&
+                        genderOption != null
             ) {
-                Text("Add")
+                Text(stringResource(Res.string.add))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(Res.string.cancel))
             }
         }
     )

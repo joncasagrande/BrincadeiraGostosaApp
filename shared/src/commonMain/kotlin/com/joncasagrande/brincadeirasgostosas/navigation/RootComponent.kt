@@ -5,6 +5,10 @@ import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.pushNew
+import com.arkivanov.decompose.value.MutableValue
+import com.arkivanov.decompose.value.Value
+import com.joncasagrande.brincadeirasgostosas.model.Challenge
+import com.joncasagrande.brincadeirasgostosas.model.loadBundledChallenges
 import com.joncasagrande.brincadeirasgostosas.model.Player
 import kotlinx.serialization.Serializable
 
@@ -15,6 +19,18 @@ class RootComponent(
     private val navigation = StackNavigation<Configuration>()
 
     private val listPlayer = mutableSetOf<Player>()
+    private var nextActorIndex = 0
+    private val _challenges = MutableValue<List<Challenge>>(emptyList())
+    val challenges: Value<List<Challenge>> = _challenges
+    private var challengesPreloaded = false
+
+    suspend fun preloadChallenges() {
+        if (!challengesPreloaded) {
+            _challenges.value = loadBundledChallenges()
+            challengesPreloaded = true
+        }
+    }
+
     val childStack = childStack(
         source = navigation,
         serializer = Configuration.serializer(),
@@ -33,7 +49,7 @@ class RootComponent(
                 HomeComponent(
                     componentContext = context,
                     onNavigateSettings = { navigation.pushNew(Configuration.Settings) },
-                    // onNavigatePlay = { navigation.pushNew(Configuration.Play) }
+                    onNavigatePlay = { navigation.pushNew(Configuration.Play) }
                 )
             )
 
@@ -42,8 +58,7 @@ class RootComponent(
                     componentContext = context,
                     onBackClick = { navigation.pop() },
                     onPlayerClick = { navigation.pushNew(Configuration.Players) },
-                    onChallengesClick = { navigation.pop() },
-                    onTimerClick = { navigation.pop() },
+                    onChallengesClick = { navigation.pushNew(Configuration.Challenges) },
                     onResetClick = { navigation.pop() },
                 )
             )
@@ -51,7 +66,7 @@ class RootComponent(
             is Configuration.Players -> Child.Players(
                 PlayerComponent(
                     componentContext = context,
-                    listPlayers = listPlayer.toMutableList(),
+                    initialPlayers = listPlayer.toList(),
                     onBackClick = { navigation.pop() },
                     onAddClick = { player ->
                         listPlayer.add(player)
@@ -59,25 +74,44 @@ class RootComponent(
                     onRemoveClick = { player ->
                         listPlayer.remove(player)
                     }
-                ), listPlayers = listPlayer.toMutableList()
+                )
             )
 
-            /*is Configuration.Play -> Child.Play(
+            is Configuration.Challenges -> Child.Challenges(
+                ChallengesComponent(
+                    componentContext = context,
+                    challengeState = challenges,
+                    onBackClick = { navigation.pop() },
+                    onAddClick = { player ->
+                        listPlayer.add(player)
+                    },
+                    onRemoveClick = { player ->
+                        listPlayer.remove(player)
+                    }
+                ),
+                mutableListOf()
+            )
+
+            is Configuration.Play -> Child.Play(
                 PlayComponent(
                     componentContext = context,
+                    players = listPlayer.toList(),
+                    challenges = challenges.value,
+                    startingActorIndex = nextActorIndex,
+                    onActorIndexChanged = { nextActorIndex = it },
                     onGoBack = { navigation.pop() }
-
                 )
-            )*/
+            )
         }
     }
 
     sealed class Child {
         class Home(val component: HomeComponent) : Child()
         class Settings(val component: SettingsComponent) : Child()
-        class Players(val component: PlayerComponent, val listPlayers: MutableList<Player>) : Child()
+        class Players(val component: PlayerComponent) : Child()
 
-        class Challenges(val component: ChallengesComponent) : Child()
+        class Challenges(val component: ChallengesComponent, val listChallenges: MutableList<Challenge>) : Child()
+        class Play(val component: PlayComponent) : Child()
 
         //class Play(val component: PlayComponent) : Child()
     }
@@ -90,15 +124,14 @@ class RootComponent(
 
         @Serializable
         data object Settings : Configuration()
-
         @Serializable
         data object Players : Configuration()
 
 
-        /*@Serializable
+        @Serializable
         data object Challenges : Configuration()
 
-         @Serializable
-         data object Play : Configuration()*/
+        @Serializable
+        data object Play : Configuration()
     }
 }

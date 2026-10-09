@@ -24,7 +24,7 @@ fun PlayerItem(player: Player, onCheckedChange: (checked: Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onCheckedChange(!player.isActive) }
+            .clickable { onCheckedChange(player.isActive.value) }
             .padding(horizontal = DEFAULT_PADDING, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -46,8 +46,8 @@ fun PlayerItem(player: Player, onCheckedChange: (checked: Boolean) -> Unit) {
         Spacer(modifier = Modifier.width(DEFAULT_PADDING))
 
         Switch(
-            checked = player.isActive,
-            onCheckedChange = { player.isActive = it }
+            checked = player.isActive.value,
+            onCheckedChange = { player.isActive.value = it }
         )
     }
 }

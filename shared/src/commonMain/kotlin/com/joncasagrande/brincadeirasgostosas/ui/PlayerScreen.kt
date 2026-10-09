@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -20,8 +22,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import brincadeirasgostosas.shared.generated.resources.Res
+import brincadeirasgostosas.shared.generated.resources.add_player
+import brincadeirasgostosas.shared.generated.resources.back
+import brincadeirasgostosas.shared.generated.resources.ic_chevron_left
+import brincadeirasgostosas.shared.generated.resources.no_players_added
+import brincadeirasgostosas.shared.generated.resources.players_list
+import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.joncasagrande.brincadeirasgostosas.compose.AddItemDialog
 import com.joncasagrande.brincadeirasgostosas.compose.PlayerItem
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
@@ -29,25 +37,12 @@ import com.joncasagrande.brincadeirasgostosas.model.Gender
 import com.joncasagrande.brincadeirasgostosas.model.Orientation
 import com.joncasagrande.brincadeirasgostosas.model.Player
 import com.joncasagrande.brincadeirasgostosas.navigation.PlayerComponent
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun PlayerScreen(playerList: MutableList<Player>, component: PlayerComponent) {
-    PlayerView(
-        playerList,
-        onBackClick = { component.onBackClick() },
-        onAddPlayer = { component.onAddClick(it) },
-        onDeletePlayer = { component.onRemoveClick(it) }
-    )
-}
-
-@Composable
-private fun PlayerView(
-    playerList: MutableList<Player>,
-    onBackClick: () -> Unit,
-    onAddPlayer: (Player) -> Unit,
-    onDeletePlayer: (Player) -> Unit,
-) {
-
+fun PlayerScreen(component: PlayerComponent) {
+    val playerList by component.players.subscribeAsState()
     var showAddDialog by remember { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     Scaffold(
@@ -58,11 +53,14 @@ private fun PlayerView(
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             MediumTopAppBar(
-                title = { Text("Players List") },
+                title = { Text(stringResource(Res.string.players_list)) },
                 scrollBehavior = scrollBehavior,
                 navigationIcon = {
-                    Button(onClick = onBackClick) {
-                        Text("Back")
+                    IconButton(onClick = { component.onBackClick() }) {
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_chevron_left),
+                            contentDescription = stringResource(Res.string.back)
+                        )
                     }
                 }
             )
@@ -80,7 +78,7 @@ private fun PlayerView(
                     showAddDialog = true
                 }
             ) {
-                Text("Add Player")
+                Text(stringResource(Res.string.add_player))
             }
         }
     ) { paddingValues ->
@@ -95,7 +93,7 @@ private fun PlayerView(
             if (playerList.isEmpty()) {
                 item {
                     Text(
-                        text = "No Players Added Yet",
+                        text = stringResource(Res.string.no_players_added),
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(DEFAULT_PADDING),
@@ -105,7 +103,7 @@ private fun PlayerView(
             items(playerList) { player ->
                 PlayerItem(
                     player = player,
-                    onCheckedChange = { player.isActive = it }
+                    onCheckedChange = { player.isActive.value = it }
                 )
             }
         }
@@ -116,24 +114,10 @@ private fun PlayerView(
                 },
                 onAdd = { name, orientation, gender ->
                     val newPlayer =
-                        Player(name, Orientation.from(orientation), Gender.from(gender), true)
-                    playerList.add(newPlayer)
-                    onAddPlayer(newPlayer)
+                        Player(name, Orientation.from(orientation), Gender.from(gender), mutableStateOf(true))
+                    component.addPlayer(newPlayer)
                 }
             )
         }
     }
-}
-
-@Preview
-@Composable
-fun PlayerScreenPreview() {
-    PlayerView(
-        playerList = mutableListOf(
-            Player("Player 1", Orientation.HETEROSEXUAL, Gender.MALE, true)
-        ),
-        onBackClick = {},
-        onAddPlayer = {},
-        onDeletePlayer = {}
-    )
 }

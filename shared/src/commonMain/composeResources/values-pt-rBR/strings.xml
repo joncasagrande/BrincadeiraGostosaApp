@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Brincadeira Gostosa</string>
+    <string name="play_game">Jogar</string>
+    <string name="settings">Configurações</string>
+    <string name="back">Voltar</string>
+    <string name="players_list">Lista de jogadores</string>
+    <string name="add_player">Adicionar jogador</string>
+    <string name="no_players_added">Nenhum jogador adicionado</string>
+    <string name="challenges">Desafios</string>
+    <string name="add_challenge">Adicionar desafio</string>
+    <string name="players">Jogadores</string>
+    <string name="reset">Redefinir</string>
+    <string name="play">Jogar</string>
+    <string name="next_challenge">Próximo desafio</string>
+    <string name="finish">Finalizar</string>
+    <string name="next_category">Próxima categoria</string>
+    <string name="need_two_active_players">É necessário pelo menos 2 jogadores ativos para jogar.</string>
+    <string name="no_compatible_challenge">Não foi encontrado um desafio compatível nesta categoria.</string>
+    <string name="try_again">Tentar novamente</string>
+    <string name="game_completed">Jogo concluído!</string>
+    <string name="add">Adicionar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="name">Nome</string>
+    <string name="orientation">Orientação</string>
+    <string name="gender">Gênero</string>
+    <string name="orientation_heterosexual">Heterossexual</string>
+    <string name="orientation_homosexual">Homossexual</string>
+    <string name="orientation_bisexual">Bissexual</string>
+    <string name="gender_male">Masculino</string>
+    <string name="gender_female">Feminino</string>
+</resources>

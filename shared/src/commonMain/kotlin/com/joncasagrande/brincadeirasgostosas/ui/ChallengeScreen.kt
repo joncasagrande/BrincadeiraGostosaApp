@@ -1,81 +1,96 @@
 package com.joncasagrande.brincadeirasgostosas.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MediumTopAppBar
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.unit.dp
+import brincadeirasgostosas.shared.generated.resources.Res
+import brincadeirasgostosas.shared.generated.resources.add_challenge
+import brincadeirasgostosas.shared.generated.resources.back
+import brincadeirasgostosas.shared.generated.resources.challenges
+import brincadeirasgostosas.shared.generated.resources.ic_chevron_left
+import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.joncasagrande.brincadeirasgostosas.compose.ChallengeCard
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.compose.utils.SMALL_SPACE
-import com.joncasagrande.brincadeirasgostosas.events.HomeEvents
-import com.joncasagrande.brincadeirasgostosas.model.Categories
-import com.joncasagrande.brincadeirasgostosas.model.Challenge
-import com.joncasagrande.brincadeirasgostosas.navigation.HomeComponent
+import com.joncasagrande.brincadeirasgostosas.navigation.ChallengesComponent
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun ChallengeScreen(challenges: MutableList<Challenge>, component: HomeComponent) {
-    ChallengeView(
-        challenges = challenges,
-        onPlayClick = { component.onEvent(HomeEvents.onPlayClick) },
-        onSettingsClick = { component.onEvent(HomeEvents.onSettingsClick) }
-    )
-}
+fun ChallengeScreen(component: ChallengesComponent) {
+    val challenges by component.challengeState.subscribeAsState()
 
-@Composable
-private fun ChallengeView(
-    challenges: MutableList<Challenge> = mutableListOf(),
-    onPlayClick: () -> Unit,
-    onSettingsClick: () -> Unit
-) {
-    LazyColumn(
+    var showAddDialog by remember { mutableStateOf(false) }
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(all = DEFAULT_PADDING),
-        verticalArrangement = Arrangement.spacedBy(SMALL_SPACE),
-        contentPadding = PaddingValues(SMALL_SPACE)
-    ) {
+    Scaffold(
+        // snackbarHost = snackBarHost,
+        modifier =
+            Modifier
+                .padding(bottom = 48.dp)
+                .nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = {
+            MediumTopAppBar(
+                title = { Text(stringResource(Res.string.challenges)) },
+                scrollBehavior = scrollBehavior,
+                navigationIcon = {
+                    IconButton(onClick = { component.onBackClick() }) {
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_chevron_left),
+                            contentDescription = stringResource(Res.string.back)
+                        )
+                    }
+                }
+            )
+        },
+        bottomBar = {
+            Button(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        start = DEFAULT_PADDING,
+                        end = DEFAULT_PADDING,
+                        bottom = SMALL_SPACE
+                    ),
+                onClick = {
+                    showAddDialog = true
+                }
+            ) {
+                Text(stringResource(Res.string.add_challenge))
+            }
+        }
+    ) { paddingValues ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues),
+            verticalArrangement = Arrangement.spacedBy(SMALL_SPACE)
+        ) {
 
-        items(challenges.size) { index ->
-            challenges.let { challenge ->
+            items(challenges.size) { index ->
                 ChallengeCard(
-                    challenge = challenge[index],
-                    onClick = { /* Handle challenge click */ }
+                    challenge = challenges[index],
+                    onClick = { }
                 )
             }
         }
     }
-}
-
-@Preview
-@Composable
-fun ChallengeScreenPreview() {
-    ChallengeView(
-        challenges = mutableListOf(
-            Challenge(
-                text = "Sample Challenge 1",
-                id = "1",
-                allowSelf = false,
-                category = Categories.MASTURBATION,
-                actorGender = "Male",
-                targetGender = "Female",
-                weight = 1
-            ),
-            Challenge(
-                text = "Sample Challenge 2",
-                id = "2",
-                allowSelf = false,
-                category = Categories.SUBMISSION,
-                actorGender = "Male",
-                targetGender = "Female",
-                weight = 1
-            )
-        ),
-        onPlayClick = {},
-        onSettingsClick = {}
-    )
 }

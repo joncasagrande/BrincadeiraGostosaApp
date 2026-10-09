@@ -9,14 +9,11 @@ import com.joncasagrande.brincadeirasgostosas.model.Player
 
 class ChallengesComponent(
     componentContext: ComponentContext,
-    val listChallenges: MutableList<Challenge>,
+    val challengeState: Value<List<Challenge>>,
     val onBackClick: () -> Unit,
     val onAddClick: (Player) -> Unit,
     val onRemoveClick: (Player) -> Unit,
 ) : ComponentContext by componentContext {
-
-    private var _challenge = MutableValue<List<Challenge>>(emptyList())
-    val challengeState: Value<List<Challenge>> = _challenge
 
     fun onEvent(event: ChallengeEvents) {
         when (event) {

@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -16,9 +18,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.tooling.preview.Preview
+import brincadeirasgostosas.shared.generated.resources.Res
+import brincadeirasgostosas.shared.generated.resources.ic_chevron_left
+import brincadeirasgostosas.shared.generated.resources.back
+import brincadeirasgostosas.shared.generated.resources.challenges
+import brincadeirasgostosas.shared.generated.resources.players
+import brincadeirasgostosas.shared.generated.resources.reset
+import brincadeirasgostosas.shared.generated.resources.settings
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.events.ConfigEvents
 import com.joncasagrande.brincadeirasgostosas.navigation.SettingsComponent
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SettingsScreen(component: SettingsComponent) {
@@ -26,7 +37,6 @@ fun SettingsScreen(component: SettingsComponent) {
         onBackClick = { component.onEvent(ConfigEvents.onBackClick) },
         onPlayerClick = { component.onEvent(ConfigEvents.onPlayerClick) },
         onChallengesClick = { component.onEvent(ConfigEvents.onChallengesClick) },
-        onTimerClick = { component.onEvent(ConfigEvents.onTimerClick) },
         onResetClick = { component.onEvent(ConfigEvents.onResetClick) }
     )
 }
@@ -36,7 +46,6 @@ private fun SettingsView(
     onBackClick: () -> Unit,
     onPlayerClick: () -> Unit,
     onChallengesClick: () -> Unit,
-    onTimerClick: () -> Unit,
     onResetClick: () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
@@ -47,11 +56,14 @@ private fun SettingsView(
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             MediumTopAppBar(
-                title = { Text("Configurações") },
+                title = { Text(stringResource(Res.string.settings)) },
                 scrollBehavior = scrollBehavior,
                 navigationIcon = {
-                    Button(onClick = onBackClick) {
-                        Text("Back")
+                    IconButton(onClick = onBackClick) {
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_chevron_left),
+                            contentDescription = stringResource(Res.string.back)
+                        )
                     }
                 }
             )
@@ -70,21 +82,14 @@ private fun SettingsView(
                     .fillMaxWidth()
                     .padding(all = DEFAULT_PADDING),
                 onClick = { onPlayerClick() }) {
-                Text("Players")
+                Text(stringResource(Res.string.players))
             }
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(all = DEFAULT_PADDING),
                 onClick = { onChallengesClick() }) {
-                Text("Challenges")
-            }
-            Button(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(all = DEFAULT_PADDING),
-                onClick = { onTimerClick() }) {
-                Text("Timer")
+                Text(stringResource(Res.string.challenges))
             }
 
             Button(
@@ -92,7 +97,7 @@ private fun SettingsView(
                     .fillMaxWidth()
                     .padding(all = DEFAULT_PADDING),
                 onClick = { onResetClick() }) {
-                Text("Reset")
+                Text(stringResource(Res.string.reset))
             }
         }
     }
@@ -105,7 +110,6 @@ fun SettingsScreenPreview() {
         onBackClick = {},
         onPlayerClick = {},
         onChallengesClick = {},
-        onTimerClick = {},
         onResetClick = {}
     )
 }

@@ -1,5 +1,7 @@
 package com.joncasagrande.brincadeirasgostosas.model
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -7,7 +9,7 @@ data class Player(
     val name: String,
     val orientation: Orientation,
     val gender: Gender,
-    var isActive: Boolean = true
+    var isActive: MutableState<Boolean> = mutableStateOf(true)
 ) {
 
     fun getSubtitleString(): String {
@@ -18,7 +20,7 @@ data class Player(
             name = "",
             orientation = Orientation.HETEROSEXUAL,
             gender = Gender.FEMALE,
-            isActive = true
+            isActive = mutableStateOf(true)
         )
     }
 }

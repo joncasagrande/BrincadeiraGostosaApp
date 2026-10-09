@@ -11,9 +11,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import brincadeirasgostosas.shared.generated.resources.Res
+import brincadeirasgostosas.shared.generated.resources.app_name
+import brincadeirasgostosas.shared.generated.resources.play_game
+import brincadeirasgostosas.shared.generated.resources.settings
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.events.HomeEvents
 import com.joncasagrande.brincadeirasgostosas.navigation.HomeComponent
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun HomeScreen(component: HomeComponent) {
@@ -34,14 +39,14 @@ private fun HomeView(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("Brincadeira Gostosa")
+        Text(stringResource(Res.string.app_name))
 
         Button(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(all = DEFAULT_PADDING),
             onClick = { onPlayClick() }) {
-            Text("Play Game")
+            Text(stringResource(Res.string.play_game))
         }
 
         Button(
@@ -49,7 +54,7 @@ private fun HomeView(
                 .fillMaxWidth()
                 .padding(all = DEFAULT_PADDING),
             onClick = { onSettingsClick() }) {
-            Text("Settings")
+            Text(stringResource(Res.string.settings))
         }
     }
 }
