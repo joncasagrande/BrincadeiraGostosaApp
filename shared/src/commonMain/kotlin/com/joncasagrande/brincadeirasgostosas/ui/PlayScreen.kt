@@ -1,11 +1,15 @@
 package com.joncasagrande.brincadeirasgostosas.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -71,19 +75,31 @@ fun PlayScreen(component: PlayComponent) {
                 PlayStatus.READY -> {
                     val round = state.round
                     if (round != null) {
-                        Text(
-                            text = round.actor.name,
-                            style = MaterialTheme.typography.headlineSmall
-                        )
-                        Text(
-                            text = round.challenge.text.replace(
-                                "{player}",
-                                round.target.name,
-                                ignoreCase = true
-                            ),
-                            style = MaterialTheme.typography.headlineMedium,
-                            modifier = Modifier.padding(vertical = DEFAULT_PADDING)
-                        )
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth().padding(bottom = DEFAULT_PADDING)
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(round.challenge.getChallengeColor())
+                                    .padding(DEFAULT_PADDING),
+                            ) {
+                                Text(
+                                    text = round.actor.name,
+                                    style = MaterialTheme.typography.headlineSmall
+                                )
+                                Text(
+                                    text = round.challenge.text.replace(
+                                        "{player}",
+                                        round.target.name,
+                                        ignoreCase = true
+                                    ),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    modifier = Modifier.padding(vertical = DEFAULT_PADDING)
+                                )
+                            }
+                        }
                     }
                     Button(
                         modifier = Modifier.fillMaxWidth(),

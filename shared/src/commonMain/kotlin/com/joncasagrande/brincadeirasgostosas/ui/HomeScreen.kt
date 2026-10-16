@@ -1,17 +1,23 @@
 package com.joncasagrande.brincadeirasgostosas.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import brincadeirasgostosas.shared.generated.resources.Res
 import brincadeirasgostosas.shared.generated.resources.app_name
 import brincadeirasgostosas.shared.generated.resources.play_game
@@ -52,12 +58,18 @@ private fun HomeView(
                 Text(stringResource(Res.string.play_game))
             }
 
-            Button(
+            OutlinedButton(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(all = DEFAULT_PADDING),
-                onClick = { onSettingsClick() }) {
-                Text(stringResource(Res.string.settings))
+                onClick = { onSettingsClick() },
+                border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.primary
+                )
+            ) {
+                Text(stringResource(Res.string.settings), color = MaterialTheme.colorScheme.primary)
             }
         }
     }

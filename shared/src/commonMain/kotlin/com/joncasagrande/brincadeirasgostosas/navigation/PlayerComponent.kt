@@ -20,13 +20,13 @@ class PlayerComponent(
 
     fun addPlayer(player: Player) {
         if (player !in _players.value) {
-            _players.value = _players.value + player
+            _players.value += player
             onAddClick(player)
         }
     }
 
     fun removePlayer(player: Player) {
-        _players.value = _players.value - player
+        _players.value -= player
         onRemoveClick(player)
     }
 

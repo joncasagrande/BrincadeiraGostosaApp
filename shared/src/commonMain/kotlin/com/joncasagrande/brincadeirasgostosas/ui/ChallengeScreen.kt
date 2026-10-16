@@ -1,6 +1,7 @@
 package com.joncasagrande.brincadeirasgostosas.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -106,10 +107,12 @@ fun ChallengeScreen(component: ChallengesComponent) {
         ) {
 
             items(challenges.size) { index ->
-                ChallengeCard(
-                    challenge = challenges[index],
-                    onClick = { }
-                )
+                Box(modifier = Modifier.padding(horizontal = DEFAULT_PADDING)) {
+                    ChallengeCard(
+                        challenge = challenges[index],
+                        onClick = { }
+                    )
+                }
             }
         }
     }

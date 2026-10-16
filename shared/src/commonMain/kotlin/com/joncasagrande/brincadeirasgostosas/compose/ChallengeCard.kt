@@ -35,7 +35,7 @@ fun ChallengeCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(challenge.getChallengeColor())
-                .padding(DEFAULT_PADDING)
+                .padding(DEFAULT_PADDING),
         ) {
             Text(
                 text = challenge.text,
