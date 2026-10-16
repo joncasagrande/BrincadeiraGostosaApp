@@ -3,6 +3,7 @@ package com.joncasagrande.brincadeirasgostosas.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -68,6 +69,7 @@ fun PlayerScreen(component: PlayerComponent) {
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .navigationBarsPadding()
                     .padding(
                         start = DEFAULT_PADDING,
                         end = DEFAULT_PADDING,
@@ -83,7 +85,7 @@ fun PlayerScreen(component: PlayerComponent) {
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
-                .padding(top = paddingValues.calculateTopPadding())
+                .padding(paddingValues)
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center

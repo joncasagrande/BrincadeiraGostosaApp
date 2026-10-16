@@ -1,5 +1,6 @@
 package com.joncasagrande.brincadeirasgostosas.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -9,11 +10,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumTopAppBar
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -22,6 +25,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import brincadeirasgostosas.shared.generated.resources.Res
 import brincadeirasgostosas.shared.generated.resources.back
 import brincadeirasgostosas.shared.generated.resources.finish
@@ -34,6 +39,7 @@ import brincadeirasgostosas.shared.generated.resources.no_compatible_challenge
 import brincadeirasgostosas.shared.generated.resources.play
 import brincadeirasgostosas.shared.generated.resources.try_again
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.joncasagrande.brincadeirasgostosas.compose.ChallengePlayCard
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.model.Categories
 import com.joncasagrande.brincadeirasgostosas.navigation.PlayComponent
@@ -75,43 +81,27 @@ fun PlayScreen(component: PlayComponent) {
                 PlayStatus.READY -> {
                     val round = state.round
                     if (round != null) {
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth().padding(bottom = DEFAULT_PADDING)
-                        ) {
-                            Column(
+                        Column {
+                            ChallengePlayCard(
+                                round = round,
+                                isLastCategory = isLastCategory,
+                                nextCategory = component::nextChallenge
+                            )
+
+                            OutlinedButton(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(round.challenge.getChallengeColor())
-                                    .padding(DEFAULT_PADDING),
+                                    .padding(all = DEFAULT_PADDING),
+                                onClick = component::nextCategory,
+                                border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    containerColor = Color.Transparent,
+                                    contentColor = MaterialTheme.colorScheme.primary
+                                )
                             ) {
-                                Text(
-                                    text = round.actor.name,
-                                    style = MaterialTheme.typography.headlineSmall
-                                )
-                                Text(
-                                    text = round.challenge.text.replace(
-                                        "{player}",
-                                        round.target.name,
-                                        ignoreCase = true
-                                    ),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    modifier = Modifier.padding(vertical = DEFAULT_PADDING)
-                                )
+                                Text(stringResource(if (isLastCategory) Res.string.finish else Res.string.next_category))
                             }
                         }
-                    }
-                    Button(
-                        modifier = Modifier.fillMaxWidth(),
-                        onClick = component::nextChallenge
-                    ) {
-                        Text(stringResource(Res.string.next_challenge))
-                    }
-                    Button(
-                        modifier = Modifier.fillMaxWidth(),
-                        onClick = component::nextCategory
-                    ) {
-                        Text(stringResource(if (isLastCategory) Res.string.finish else Res.string.next_category))
                     }
                 }
 
@@ -127,9 +117,15 @@ fun PlayScreen(component: PlayComponent) {
                     ) {
                         Text(stringResource(Res.string.try_again))
                     }
-                    Button(
-                        modifier = Modifier.fillMaxWidth(),
-                        onClick = component::nextCategory
+                    OutlinedButton(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        onClick = component::nextCategory,
+                        border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.primary
+                        )
                     ) {
                         Text(stringResource(if (isLastCategory) Res.string.finish else Res.string.next_category))
                     }

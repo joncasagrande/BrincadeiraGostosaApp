@@ -95,11 +95,11 @@ class RootComponent(
                     challengeState = challenges,
                     onBackClick = { navigation.pop() },
                     onAddClick = { challenge ->
-                        _challenges.value = _challenges.value + challenge
+                        _challenges.value += challenge
                         dataStore.saveChallenges(_challenges.value)
                     },
                     onRemoveClick = { challenge ->
-                        _challenges.value = _challenges.value - challenge
+                        _challenges.value -= challenge
                         dataStore.saveChallenges(_challenges.value)
                     }
                 ),

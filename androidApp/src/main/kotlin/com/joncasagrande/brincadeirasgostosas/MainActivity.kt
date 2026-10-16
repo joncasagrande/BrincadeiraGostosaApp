@@ -9,8 +9,8 @@ import com.joncasagrande.brincadeirasgostosas.navigation.RootComponent
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 
         val root = retainedComponent { RootComponent(it) }
         setContent {

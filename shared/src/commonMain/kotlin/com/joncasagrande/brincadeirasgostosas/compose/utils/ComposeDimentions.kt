@@ -5,6 +5,8 @@ import androidx.compose.ui.unit.dp
 val SMALL_SPACE = 8.dp
 val DEFAULT_PADDING = 16.dp
 
+val XXXL_PADDING = 64.dp
+
 
 val BORDER_DEFAULT = 2.dp
 val ELEVATION = 2.dp
