@@ -25,20 +25,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.unit.dp
 import brincadeirasgostosas.shared.generated.resources.Res
-import brincadeirasgostosas.shared.generated.resources.add_challenge
-import brincadeirasgostosas.shared.generated.resources.add
 import brincadeirasgostosas.shared.generated.resources.actor_gender
+import brincadeirasgostosas.shared.generated.resources.add
+import brincadeirasgostosas.shared.generated.resources.add_challenge
 import brincadeirasgostosas.shared.generated.resources.allow_self
 import brincadeirasgostosas.shared.generated.resources.back
 import brincadeirasgostosas.shared.generated.resources.cancel
 import brincadeirasgostosas.shared.generated.resources.category
-import brincadeirasgostosas.shared.generated.resources.challenges
 import brincadeirasgostosas.shared.generated.resources.challenge_text
+import brincadeirasgostosas.shared.generated.resources.challenges
 import brincadeirasgostosas.shared.generated.resources.gender_any
 import brincadeirasgostosas.shared.generated.resources.gender_female
 import brincadeirasgostosas.shared.generated.resources.gender_male
@@ -65,7 +64,6 @@ fun ChallengeScreen(component: ChallengesComponent) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
     Scaffold(
-        // snackbarHost = snackBarHost,
         modifier =
             Modifier
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -107,13 +105,11 @@ fun ChallengeScreen(component: ChallengesComponent) {
                 .padding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(SMALL_SPACE)
         ) {
+            val sortedChallenges = challenges.sortedBy { it.category.ordinal }
 
-            items(challenges.size) { index ->
+            items(sortedChallenges.size, key = { it }) { index ->
                 Box(modifier = Modifier.padding(horizontal = DEFAULT_PADDING)) {
-                    ChallengeCard(
-                        challenge = challenges[index],
-                        onClick = { }
-                    )
+                    ChallengeCard(challenge = sortedChallenges[index], onClick = {})
                 }
             }
         }
