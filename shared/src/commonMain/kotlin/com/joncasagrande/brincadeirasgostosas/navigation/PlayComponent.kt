@@ -36,9 +36,9 @@ class PlayComponent(
     componentContext: ComponentContext,
     private val players: List<Player>,
     private val challenges: List<Challenge>,
+    private val timerDurationSeconds: Int = 60,
     startingActorIndex: Int = 0,
     private val onActorIndexChanged: (Int) -> Unit = {},
-    private val onOpenTimer: () -> Unit = {},
     private val onGoBack: () -> Unit
 ) : ComponentContext by componentContext {
 
@@ -51,7 +51,6 @@ class PlayComponent(
     private var nextActorIndex = startingActorIndex.coerceAtLeast(0)
     private var categoryIndex = 0
     private var timerStartMark: TimeMark? = null
-    private var timerDurationSeconds = 0
 
     private val _state = MutableValue(PlayState())
     val state: Value<PlayState> = _state
@@ -64,16 +63,10 @@ class PlayComponent(
         onGoBack()
     }
 
-    fun openTimer() {
-        onOpenTimer()
-    }
-
-    fun startTimer(durationSeconds: Int) {
-        require(durationSeconds > 0) { "Timer duration must be greater than zero" }
-        timerDurationSeconds = durationSeconds
+    private fun startTimer() {
         timerStartMark = TimeSource.Monotonic.markNow()
         _state.value = _state.value.copy(
-            timerRemainingSeconds = durationSeconds,
+            timerRemainingSeconds = timerDurationSeconds,
             isTimerRunning = true
         )
     }
@@ -118,7 +111,6 @@ class PlayComponent(
 
     private fun clearTimer() {
         timerStartMark = null
-        timerDurationSeconds = 0
         _state.value = _state.value.copy(
             timerRemainingSeconds = null,
             isTimerRunning = false
@@ -180,6 +172,7 @@ class PlayComponent(
                     round = GameRound(actor, target, selectedChallenge),
                     status = PlayStatus.READY
                 )
+                startTimer()
                 return
             }
         }

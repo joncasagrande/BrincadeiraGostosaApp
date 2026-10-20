@@ -81,27 +81,6 @@ class PlayComponentTest {
     }
 
     @Test
-    fun startingTimerStoresDurationAndNextChallengeClearsIt() {
-        val component = playComponent(
-            listOf(
-                player("Alex", Gender.MALE, Orientation.BISEXUAL),
-                player("Sam", Gender.FEMALE, Orientation.BISEXUAL)
-            ),
-            listOf(challenge(id = "first"), challenge(id = "second"))
-        )
-
-        component.startTimer(90)
-
-        assertEquals(90, component.state.value.timerRemainingSeconds)
-        assertEquals(true, component.state.value.isTimerRunning)
-
-        component.nextChallenge()
-
-        assertNull(component.state.value.timerRemainingSeconds)
-        assertEquals(false, component.state.value.isTimerRunning)
-    }
-
-    @Test
     fun advancingPastTheLastCategoryFinishesAndReturnsToPreviousScreen() {
         var backCalls = 0
         val component = PlayComponent(

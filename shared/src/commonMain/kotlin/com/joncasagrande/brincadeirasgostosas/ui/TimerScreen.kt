@@ -28,8 +28,8 @@ import brincadeirasgostosas.shared.generated.resources.back
 import brincadeirasgostosas.shared.generated.resources.ic_chevron_left
 import brincadeirasgostosas.shared.generated.resources.minutes
 import brincadeirasgostosas.shared.generated.resources.seconds
-import brincadeirasgostosas.shared.generated.resources.start_timer
-import brincadeirasgostosas.shared.generated.resources.timer
+import brincadeirasgostosas.shared.generated.resources.save_timer_duration
+import brincadeirasgostosas.shared.generated.resources.timer_duration
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.navigation.TimerComponent
 import org.jetbrains.compose.resources.painterResource
@@ -37,14 +37,14 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TimerScreen(component: TimerComponent) {
-    var minutes by remember { mutableIntStateOf(1) }
-    var seconds by remember { mutableIntStateOf(0) }
+    var minutes by remember { mutableIntStateOf(component.initialDurationSeconds / 60) }
+    var seconds by remember { mutableIntStateOf(component.initialDurationSeconds % 60) }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
     Scaffold(
         topBar = {
             MediumTopAppBar(
-                title = { Text(stringResource(Res.string.timer)) },
+                title = { Text(stringResource(Res.string.timer_duration)) },
                 scrollBehavior = scrollBehavior,
                 navigationIcon = {
                     IconButton(onClick = component.onBackClick) {
@@ -82,9 +82,9 @@ fun TimerScreen(component: TimerComponent) {
                     .fillMaxWidth()
                     .padding(top = DEFAULT_PADDING),
                 enabled = minutes > 0 || seconds > 0,
-                onClick = { component.onStartTimer(minutes * 60 + seconds) }
+                onClick = { component.onSaveDuration(minutes * 60 + seconds) }
             ) {
-                Text(stringResource(Res.string.start_timer))
+                Text(stringResource(Res.string.save_timer_duration))
             }
         }
     }

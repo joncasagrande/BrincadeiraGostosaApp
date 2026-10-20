@@ -36,7 +36,6 @@ import brincadeirasgostosas.shared.generated.resources.next_challenge
 import brincadeirasgostosas.shared.generated.resources.no_compatible_challenge
 import brincadeirasgostosas.shared.generated.resources.play
 import brincadeirasgostosas.shared.generated.resources.time_up
-import brincadeirasgostosas.shared.generated.resources.timer
 import brincadeirasgostosas.shared.generated.resources.try_again
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.joncasagrande.brincadeirasgostosas.compose.ChallengePlayCard
@@ -111,17 +110,6 @@ fun PlayScreen(component: PlayComponent) {
                                     color = MaterialTheme.colorScheme.primary,
                                     textAlign = TextAlign.Center
                                 )
-                            }
-
-                            if (!state.isTimerRunning) {
-                                Button(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(all = DEFAULT_PADDING),
-                                    onClick = component::openTimer
-                                ) {
-                                    Text(stringResource(Res.string.timer))
-                                }
                             }
 
                             OutlinedButton(

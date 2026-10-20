@@ -22,7 +22,7 @@ class RootComponent(
     private val dataStore = GameDataStore()
     private val listPlayer = dataStore.loadPlayers().toMutableList()
     private var nextActorIndex = 0
-    private var activePlayComponent: PlayComponent? = null
+    private var timerDurationSeconds = dataStore.loadTimerDurationSeconds()
     private val _challenges = MutableValue<List<Challenge>>(emptyList())
     val challenges: Value<List<Challenge>> = _challenges
     private var challengesPreloaded = false
@@ -67,6 +67,7 @@ class RootComponent(
                     onBackClick = { navigation.pop() },
                     onPlayerClick = { navigation.pushNew(Configuration.Players) },
                     onChallengesClick = { navigation.pushNew(Configuration.Challenges) },
+                    onTimerClick = { navigation.pushNew(Configuration.Timer) },
                     onResetClick = { navigation.pop() },
                 )
             )
@@ -112,22 +113,22 @@ class RootComponent(
                     componentContext = context,
                     players = listPlayer.toList(),
                     challenges = challenges.value,
+                    timerDurationSeconds = timerDurationSeconds,
                     startingActorIndex = nextActorIndex,
                     onActorIndexChanged = { nextActorIndex = it },
-                    onOpenTimer = { navigation.pushNew(Configuration.Timer) },
                     onGoBack = { navigation.pop() }
                 )
-                activePlayComponent = playComponent
                 Child.Play(playComponent)
             }
 
             is Configuration.Timer -> Child.Timer(
                 TimerComponent(
                     componentContext = context,
+                    initialDurationSeconds = timerDurationSeconds,
                     onBackClick = { navigation.pop() },
-                    onStartTimer = { durationSeconds ->
-                        checkNotNull(activePlayComponent) { "Play screen is not available" }
-                            .startTimer(durationSeconds)
+                    onSaveDuration = { durationSeconds ->
+                        dataStore.saveTimerDurationSeconds(durationSeconds)
+                        timerDurationSeconds = durationSeconds
                         navigation.pop()
                     }
                 )

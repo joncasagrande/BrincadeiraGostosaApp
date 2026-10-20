@@ -35,9 +35,9 @@
     <string name="allow_self">Permitir auto direcionamento</string>
     <string name="weight">Peso</string>
     <string name="gender_any">Qualquer</string>
-    <string name="timer">Cronômetro</string>
     <string name="minutes">Minutos</string>
     <string name="seconds">Segundos</string>
-    <string name="start_timer">Iniciar</string>
     <string name="time_up">O tempo acabou!</string>
+    <string name="timer_duration">Duração do timer</string>
+    <string name="save_timer_duration">Salvar duração</string>
 </resources>
