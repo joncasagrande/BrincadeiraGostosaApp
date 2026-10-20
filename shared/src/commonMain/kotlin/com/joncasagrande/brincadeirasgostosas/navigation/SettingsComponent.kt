@@ -8,6 +8,7 @@ class SettingsComponent(
     val onBackClick: () -> Unit,
     val onPlayerClick: () -> Unit,
     val onChallengesClick: () -> Unit,
+    val onTimerClick: () -> Unit,
     val onResetClick: () -> Unit
 ) : ComponentContext by componentContext {
 
@@ -16,6 +17,7 @@ class SettingsComponent(
             ConfigEvents.onBackClick -> onBackClick()
             ConfigEvents.onPlayerClick -> onPlayerClick()
             ConfigEvents.onChallengesClick -> onChallengesClick()
+            ConfigEvents.onTimerClick -> onTimerClick()
             ConfigEvents.onResetClick -> onResetClick()
         }
     }

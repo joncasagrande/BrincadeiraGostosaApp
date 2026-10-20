@@ -38,9 +38,19 @@ class GameDataStore(
         )
     }
 
+    fun loadTimerDurationSeconds(): Int =
+        settings.getInt(TIMER_DURATION_SECONDS_KEY, DEFAULT_TIMER_DURATION_SECONDS)
+
+    fun saveTimerDurationSeconds(durationSeconds: Int) {
+        require(durationSeconds > 0) { "Timer duration must be greater than zero" }
+        settings.putInt(TIMER_DURATION_SECONDS_KEY, durationSeconds)
+    }
+
     private companion object {
         const val PLAYERS_KEY = "players"
         const val CHALLENGES_KEY = "challenges"
+        const val TIMER_DURATION_SECONDS_KEY = "timer_duration_seconds"
+        const val DEFAULT_TIMER_DURATION_SECONDS = 60
     }
 }
 

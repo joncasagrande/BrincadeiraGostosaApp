@@ -25,6 +25,7 @@ import brincadeirasgostosas.shared.generated.resources.challenges
 import brincadeirasgostosas.shared.generated.resources.players
 import brincadeirasgostosas.shared.generated.resources.reset
 import brincadeirasgostosas.shared.generated.resources.settings
+import brincadeirasgostosas.shared.generated.resources.timer_duration
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.events.ConfigEvents
 import com.joncasagrande.brincadeirasgostosas.navigation.SettingsComponent
@@ -37,6 +38,7 @@ fun SettingsScreen(component: SettingsComponent) {
         onBackClick = { component.onEvent(ConfigEvents.onBackClick) },
         onPlayerClick = { component.onEvent(ConfigEvents.onPlayerClick) },
         onChallengesClick = { component.onEvent(ConfigEvents.onChallengesClick) },
+        onTimerClick = { component.onEvent(ConfigEvents.onTimerClick) },
         onResetClick = { component.onEvent(ConfigEvents.onResetClick) }
     )
 }
@@ -46,6 +48,7 @@ private fun SettingsView(
     onBackClick: () -> Unit,
     onPlayerClick: () -> Unit,
     onChallengesClick: () -> Unit,
+    onTimerClick: () -> Unit,
     onResetClick: () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
@@ -96,6 +99,15 @@ private fun SettingsView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(all = DEFAULT_PADDING),
+                onClick = onTimerClick
+            ) {
+                Text(stringResource(Res.string.timer_duration))
+            }
+
+            Button(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(all = DEFAULT_PADDING),
                 onClick = { onResetClick() }) {
                 Text(stringResource(Res.string.reset))
             }
@@ -110,6 +122,7 @@ fun SettingsScreenPreview() {
         onBackClick = {},
         onPlayerClick = {},
         onChallengesClick = {},
+        onTimerClick = {},
         onResetClick = {}
     )
 }

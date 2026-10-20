@@ -8,6 +8,8 @@ import com.joncasagrande.brincadeirasgostosas.model.Challenge
 import com.joncasagrande.brincadeirasgostosas.model.Gender
 import com.joncasagrande.brincadeirasgostosas.model.Orientation
 import com.joncasagrande.brincadeirasgostosas.model.Player
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 data class GameRound(
     val actor: Player,
@@ -25,13 +27,16 @@ enum class PlayStatus {
 data class PlayState(
     val category: Categories? = null,
     val round: GameRound? = null,
-    val status: PlayStatus = PlayStatus.READY
+    val status: PlayStatus = PlayStatus.READY,
+    val timerRemainingSeconds: Int? = null,
+    val isTimerRunning: Boolean = false
 )
 
 class PlayComponent(
     componentContext: ComponentContext,
     private val players: List<Player>,
     private val challenges: List<Challenge>,
+    private val timerDurationSeconds: Int = 60,
     startingActorIndex: Int = 0,
     private val onActorIndexChanged: (Int) -> Unit = {},
     private val onGoBack: () -> Unit
@@ -45,6 +50,7 @@ class PlayComponent(
     private val decks = mutableMapOf<Categories, ChallengeDeck>()
     private var nextActorIndex = startingActorIndex.coerceAtLeast(0)
     private var categoryIndex = 0
+    private var timerStartMark: TimeMark? = null
 
     private val _state = MutableValue(PlayState())
     val state: Value<PlayState> = _state
@@ -57,14 +63,37 @@ class PlayComponent(
         onGoBack()
     }
 
+    private fun startTimer() {
+        timerStartMark = TimeSource.Monotonic.markNow()
+        _state.value = _state.value.copy(
+            timerRemainingSeconds = timerDurationSeconds,
+            isTimerRunning = true
+        )
+    }
+
+    fun updateTimer() {
+        val startMark = timerStartMark ?: return
+        val elapsedSeconds = startMark.elapsedNow().inWholeSeconds.toInt()
+        val remainingSeconds = (timerDurationSeconds - elapsedSeconds).coerceAtLeast(0)
+        if (remainingSeconds != _state.value.timerRemainingSeconds) {
+            _state.value = _state.value.copy(
+                timerRemainingSeconds = remainingSeconds,
+                isTimerRunning = remainingSeconds > 0
+            )
+            if (remainingSeconds == 0) timerStartMark = null
+        }
+    }
+
     fun nextChallenge() {
         if (_state.value.status == PlayStatus.FINISHED) return
+        clearTimer()
         drawRound()
     }
 
     fun nextCategory() {
         if (_state.value.status == PlayStatus.FINISHED) return
 
+        clearTimer()
         if (categoryIndex >= Categories.entries.lastIndex) {
             _state.value = PlayState(status = PlayStatus.FINISHED)
             onGoBack()
@@ -78,6 +107,14 @@ class PlayComponent(
     private fun startGame() {
         categoryIndex = 0
         drawRound(resetDeck = true)
+    }
+
+    private fun clearTimer() {
+        timerStartMark = null
+        _state.value = _state.value.copy(
+            timerRemainingSeconds = null,
+            isTimerRunning = false
+        )
     }
 
     private fun drawRound(resetDeck: Boolean = false) {
@@ -135,6 +172,7 @@ class PlayComponent(
                     round = GameRound(actor, target, selectedChallenge),
                     status = PlayStatus.READY
                 )
+                startTimer()
                 return
             }
         }
