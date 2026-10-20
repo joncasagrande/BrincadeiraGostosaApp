@@ -1,7 +1,9 @@
 package com.joncasagrande.brincadeirasgostosas.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,7 +24,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import brincadeirasgostosas.shared.generated.resources.Res
@@ -40,6 +44,7 @@ import brincadeirasgostosas.shared.generated.resources.try_again
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.joncasagrande.brincadeirasgostosas.compose.ChallengePlayCard
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
+import com.joncasagrande.brincadeirasgostosas.rememberTimerAlert
 import com.joncasagrande.brincadeirasgostosas.model.Categories
 import com.joncasagrande.brincadeirasgostosas.navigation.PlayComponent
 import com.joncasagrande.brincadeirasgostosas.navigation.PlayStatus
@@ -52,11 +57,18 @@ fun PlayScreen(component: PlayComponent) {
     val state by component.state.subscribeAsState()
     val isLastCategory = state.category == Categories.entries.last()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
+    val playTimerAlert = rememberTimerAlert()
 
     LaunchedEffect(state.isTimerRunning) {
         while (component.state.value.isTimerRunning) {
             delay(250)
             component.updateTimer()
+        }
+    }
+
+    LaunchedEffect(state.timerRemainingSeconds) {
+        if (state.timerRemainingSeconds == 0) {
+            playTimerAlert()
         }
     }
 
@@ -89,11 +101,29 @@ fun PlayScreen(component: PlayComponent) {
                     val round = state.round
                     if (round != null) {
                         Column {
-                            ChallengePlayCard(
-                                round = round,
-                                isLastCategory = isLastCategory,
-                                nextCategory = component::nextChallenge
-                            )
+                            val challengeColor = round.challenge.getChallengeColor()
+                            val glowRadius = with(LocalDensity.current) { 320.dp.toPx() }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(
+                                        Brush.radialGradient(
+                                            colors = listOf(
+                                                challengeColor.copy(alpha = 0.48f),
+                                                challengeColor.copy(alpha = 0.22f),
+                                                Color.Transparent
+                                            ),
+                                            radius = glowRadius
+                                        )
+                                    )
+                                    .padding(12.dp)
+                            ) {
+                                ChallengePlayCard(
+                                    round = round,
+                                    isLastCategory = isLastCategory,
+                                    nextCategory = component::nextChallenge
+                                )
+                            }
 
                             state.timerRemainingSeconds?.let { remainingSeconds ->
                                 Text(
