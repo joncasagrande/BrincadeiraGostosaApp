@@ -1,31 +1,29 @@
 package com.joncasagrande.brincadeirasgostosas.ui
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import brincadeirasgostosas.shared.generated.resources.Res
 import brincadeirasgostosas.shared.generated.resources.back
@@ -37,6 +35,8 @@ import brincadeirasgostosas.shared.generated.resources.next_category
 import brincadeirasgostosas.shared.generated.resources.next_challenge
 import brincadeirasgostosas.shared.generated.resources.no_compatible_challenge
 import brincadeirasgostosas.shared.generated.resources.play
+import brincadeirasgostosas.shared.generated.resources.time_up
+import brincadeirasgostosas.shared.generated.resources.timer
 import brincadeirasgostosas.shared.generated.resources.try_again
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.joncasagrande.brincadeirasgostosas.compose.ChallengePlayCard
@@ -44,6 +44,7 @@ import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.model.Categories
 import com.joncasagrande.brincadeirasgostosas.navigation.PlayComponent
 import com.joncasagrande.brincadeirasgostosas.navigation.PlayStatus
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -53,9 +54,16 @@ fun PlayScreen(component: PlayComponent) {
     val isLastCategory = state.category == Categories.entries.last()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
+    LaunchedEffect(state.isTimerRunning) {
+        while (component.state.value.isTimerRunning) {
+            delay(250)
+            component.updateTimer()
+        }
+    }
+
     Scaffold(
         topBar = {
-            MediumTopAppBar(
+            CenterAlignedTopAppBar(
                 title = { Text(state.category?.description ?: stringResource(Res.string.play)) },
                 scrollBehavior = scrollBehavior,
                 navigationIcon = {
@@ -88,6 +96,34 @@ fun PlayScreen(component: PlayComponent) {
                                 nextCategory = component::nextChallenge
                             )
 
+                            state.timerRemainingSeconds?.let { remainingSeconds ->
+                                Text(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(top = DEFAULT_PADDING),
+                                    text = if (remainingSeconds == 0) {
+                                        stringResource(Res.string.time_up)
+                                    } else {
+                                        "${(remainingSeconds / 60).toString().padStart(2, '0')}:" +
+                                            (remainingSeconds % 60).toString().padStart(2, '0')
+                                    },
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+
+                            if (!state.isTimerRunning) {
+                                Button(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(all = DEFAULT_PADDING),
+                                    onClick = component::openTimer
+                                ) {
+                                    Text(stringResource(Res.string.timer))
+                                }
+                            }
+
                             OutlinedButton(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -106,11 +142,19 @@ fun PlayScreen(component: PlayComponent) {
                 }
 
                 PlayStatus.NEEDS_PLAYERS -> {
-                    Text(stringResource(Res.string.need_two_active_players))
+                    Text(
+                        text = stringResource(Res.string.need_two_active_players),
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center
+                    )
                 }
 
                 PlayStatus.NO_COMPATIBLE_CHALLENGE -> {
-                    Text(stringResource(Res.string.no_compatible_challenge))
+                    Text(
+                        text = stringResource(Res.string.no_compatible_challenge),
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center
+                    )
                     Button(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = component::nextChallenge
@@ -132,7 +176,11 @@ fun PlayScreen(component: PlayComponent) {
                 }
 
                 PlayStatus.FINISHED -> {
-                    Text(stringResource(Res.string.game_completed))
+                    Text(
+                        text = stringResource(Res.string.game_completed),
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center
+                    )
                     Button(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = component::onBackClick

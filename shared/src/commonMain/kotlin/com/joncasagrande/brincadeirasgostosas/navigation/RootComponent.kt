@@ -22,6 +22,7 @@ class RootComponent(
     private val dataStore = GameDataStore()
     private val listPlayer = dataStore.loadPlayers().toMutableList()
     private var nextActorIndex = 0
+    private var activePlayComponent: PlayComponent? = null
     private val _challenges = MutableValue<List<Challenge>>(emptyList())
     val challenges: Value<List<Challenge>> = _challenges
     private var challengesPreloaded = false
@@ -106,14 +107,29 @@ class RootComponent(
                 mutableListOf()
             )
 
-            is Configuration.Play -> Child.Play(
-                PlayComponent(
+            is Configuration.Play -> {
+                val playComponent = PlayComponent(
                     componentContext = context,
                     players = listPlayer.toList(),
                     challenges = challenges.value,
                     startingActorIndex = nextActorIndex,
                     onActorIndexChanged = { nextActorIndex = it },
+                    onOpenTimer = { navigation.pushNew(Configuration.Timer) },
                     onGoBack = { navigation.pop() }
+                )
+                activePlayComponent = playComponent
+                Child.Play(playComponent)
+            }
+
+            is Configuration.Timer -> Child.Timer(
+                TimerComponent(
+                    componentContext = context,
+                    onBackClick = { navigation.pop() },
+                    onStartTimer = { durationSeconds ->
+                        checkNotNull(activePlayComponent) { "Play screen is not available" }
+                            .startTimer(durationSeconds)
+                        navigation.pop()
+                    }
                 )
             )
         }
@@ -126,8 +142,7 @@ class RootComponent(
 
         class Challenges(val component: ChallengesComponent, val listChallenges: MutableList<Challenge>) : Child()
         class Play(val component: PlayComponent) : Child()
-
-        //class Play(val component: PlayComponent) : Child()
+        class Timer(val component: TimerComponent) : Child()
     }
 
 
@@ -147,5 +162,8 @@ class RootComponent(
 
         @Serializable
         data object Play : Configuration()
+
+        @Serializable
+        data object Timer : Configuration()
     }
 }
