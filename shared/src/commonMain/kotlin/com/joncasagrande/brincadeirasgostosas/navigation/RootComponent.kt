@@ -10,7 +10,6 @@ import com.arkivanov.decompose.value.Value
 import com.joncasagrande.brincadeirasgostosas.model.Challenge
 import com.joncasagrande.brincadeirasgostosas.model.GameDataStore
 import com.joncasagrande.brincadeirasgostosas.model.loadBundledChallenges
-import com.joncasagrande.brincadeirasgostosas.model.Player
 import kotlinx.serialization.Serializable
 
 class RootComponent(
@@ -85,7 +84,11 @@ class RootComponent(
                         listPlayer.remove(player)
                         dataStore.savePlayers(listPlayer)
                     },
-                    onPlayerUpdated = {
+                    onPlayerUpdated = { previousPlayer, updatedPlayer ->
+                        val playerIndex = listPlayer.indexOf(previousPlayer)
+                        if (playerIndex >= 0) {
+                            listPlayer[playerIndex] = updatedPlayer
+                        }
                         dataStore.savePlayers(listPlayer)
                     }
                 )

@@ -11,6 +11,7 @@ import brincadeirasgostosas.shared.generated.resources.Res
 import brincadeirasgostosas.shared.generated.resources.add
 import brincadeirasgostosas.shared.generated.resources.add_player
 import brincadeirasgostosas.shared.generated.resources.cancel
+import brincadeirasgostosas.shared.generated.resources.edit_player
 import brincadeirasgostosas.shared.generated.resources.gender
 import brincadeirasgostosas.shared.generated.resources.gender_female
 import brincadeirasgostosas.shared.generated.resources.gender_male
@@ -19,18 +20,21 @@ import brincadeirasgostosas.shared.generated.resources.orientation
 import brincadeirasgostosas.shared.generated.resources.orientation_bisexual
 import brincadeirasgostosas.shared.generated.resources.orientation_heterosexual
 import brincadeirasgostosas.shared.generated.resources.orientation_homosexual
+import brincadeirasgostosas.shared.generated.resources.save
 import com.joncasagrande.brincadeirasgostosas.model.Gender
 import com.joncasagrande.brincadeirasgostosas.model.Orientation
+import com.joncasagrande.brincadeirasgostosas.model.Player
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AddItemDialog(
     onDismiss: () -> Unit,
     onAdd: (String, String, String) -> Unit,
+    player: Player? = null,
 ) {
-    var name by remember { mutableStateOf("") }
-    var orientationOption by remember { mutableStateOf<Orientation?>(null) }
-    var genderOption by remember { mutableStateOf<Gender?>(null) }
+    var name by remember(player) { mutableStateOf(player?.name.orEmpty()) }
+    var orientationOption by remember(player) { mutableStateOf(player?.orientation) }
+    var genderOption by remember(player) { mutableStateOf(player?.gender) }
 
     val orientationOptions = listOf(
         stringResource(Res.string.orientation_heterosexual),
@@ -45,7 +49,7 @@ fun AddItemDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(stringResource(Res.string.add_player))
+            Text(stringResource(if (player == null) Res.string.add_player else Res.string.edit_player))
         },
         text = {
             Column(
@@ -92,7 +96,7 @@ fun AddItemDialog(
                         orientationOption != null &&
                         genderOption != null
             ) {
-                Text(stringResource(Res.string.add))
+                Text(stringResource(if (player == null) Res.string.add else Res.string.save))
             }
         },
         dismissButton = {

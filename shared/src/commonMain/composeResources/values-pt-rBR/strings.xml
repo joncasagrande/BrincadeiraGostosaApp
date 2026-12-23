@@ -5,6 +5,7 @@
     <string name="back">Voltar</string>
     <string name="players_list">Lista de jogadores</string>
     <string name="add_player">Adicionar jogador</string>
+    <string name="edit_player">Editar jogador</string>
     <string name="no_players_added">Nenhum jogador adicionado</string>
     <string name="challenges">Desafios</string>
     <string name="add_challenge">Adicionar desafio</string>
@@ -19,6 +20,7 @@
     <string name="try_again">Tentar novamente</string>
     <string name="game_completed">Jogo concluído!</string>
     <string name="add">Adicionar</string>
+    <string name="save">Salvar</string>
     <string name="cancel">Cancelar</string>
     <string name="name">Nome</string>
     <string name="orientation">Orientação</string>

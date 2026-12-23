@@ -39,7 +39,7 @@ class PlayerComponentTest {
             onBackClick = {},
             onAddClick = {},
             onRemoveClick = { removedPlayers += it },
-            onPlayerUpdated = { updatedPlayers += it }
+            onPlayerUpdated = { _, updatedPlayer -> updatedPlayers += updatedPlayer }
         )
 
         component.setPlayerActive(player, false)
@@ -49,6 +49,26 @@ class PlayerComponentTest {
         assertEquals(listOf(player), updatedPlayers)
         assertEquals(emptyList(), component.players.value)
         assertEquals(listOf(player), removedPlayers)
+    }
+
+    @Test
+    fun updatePlayerReplacesPlayerAndInvokesUpdateCallback() {
+        val originalPlayer = Player("Alex", Orientation.BISEXUAL, Gender.FEMALE)
+        val updatedPlayer = Player("Taylor", Orientation.HOMOSEXUAL, Gender.MALE)
+        val updates = mutableListOf<Pair<Player, Player>>()
+        val component = PlayerComponent(
+            componentContext = testComponentContext(),
+            initialPlayers = listOf(originalPlayer),
+            onBackClick = {},
+            onAddClick = {},
+            onRemoveClick = {},
+            onPlayerUpdated = { previous, updated -> updates += previous to updated }
+        )
+
+        component.updatePlayer(originalPlayer, updatedPlayer)
+
+        assertEquals(listOf(updatedPlayer), component.players.value)
+        assertEquals(listOf(originalPlayer to updatedPlayer), updates)
     }
 
     @Test

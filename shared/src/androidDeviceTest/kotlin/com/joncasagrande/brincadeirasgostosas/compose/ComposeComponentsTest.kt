@@ -72,22 +72,26 @@ class ComposeComponentsTest {
             orientation = Orientation.BISEXUAL,
             gender = Gender.FEMALE
         )
-        var rowClickValue: Boolean? = null
+        var cardClicked = false
         composeRule.setContent {
             BrincadeirasGostosasTheme {
-                PlayerItem(player = player, onCheckedChange = { rowClickValue = it })
+                PlayerItem(
+                    player = player,
+                    onClick = { cardClicked = true },
+                    onCheckedChange = { player.isActive.value = it }
+                )
             }
         }
 
         composeRule.onNodeWithText("Taylor").assertIsDisplayed()
-        composeRule.onNodeWithText("Bisexual - Female").assertIsDisplayed()
+        composeRule.onNodeWithText("Female").assertIsDisplayed()
         composeRule.onNode(isToggleable())
             .assertIsOn()
             .performClick()
             .assertIsOff()
         composeRule.onNodeWithText("Taylor").performClick()
 
-        assertEquals(false, rowClickValue)
+        assertEquals(true, cardClicked)
     }
 
     @Test
@@ -99,7 +103,7 @@ class ComposeComponentsTest {
         }
 
         composeRule.onNodeWithText("John Doe").assertIsDisplayed()
-        composeRule.onNodeWithText("Heterosexual - Male").assertIsDisplayed()
+        composeRule.onNodeWithText("Male").assertIsDisplayed()
     }
 
     @Test
@@ -167,5 +171,30 @@ class ComposeComponentsTest {
 
         assertEquals(false, addCalled)
         assertEquals(true, dismissed)
+    }
+
+    @Test
+    fun editPlayerDialogStartsWithPlayerDataAndSavesChanges() {
+        val player = Player("Jordan", Orientation.HOMOSEXUAL, Gender.FEMALE)
+        var savedPlayer: List<String>? = null
+        composeRule.setContent {
+            BrincadeirasGostosasTheme {
+                AddItemDialog(
+                    onDismiss = {},
+                    onAdd = { name, orientation, gender ->
+                        savedPlayer = listOf(name, orientation, gender)
+                    },
+                    player = player
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Edit Player").assertIsDisplayed()
+        composeRule.onNodeWithText("Jordan").assertIsDisplayed()
+        composeRule.onNodeWithText("Homosexual").assertIsDisplayed()
+        composeRule.onNodeWithText("Female").assertIsDisplayed()
+        composeRule.onNodeWithText("Save").performClick()
+
+        assertEquals(listOf("Jordan", "Homosexual", "Female"), savedPlayer)
     }
 }
