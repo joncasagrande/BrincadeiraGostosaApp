@@ -11,6 +11,9 @@
     <string name="add_challenge">Adicionar desafio</string>
     <string name="players">Jogadores</string>
     <string name="reset">Redefinir</string>
+    <string name="reset_confirmation_title">Confirmar redefinição</string>
+    <string name="reset_confirmation_message">Isso apagará todos os jogadores salvos e desafios personalizados e redefinirá o timer para 0:30. Os desafios padrão serão mantidos. Deseja continuar?</string>
+    <string name="confirm_reset">Confirmar</string>
     <string name="play">Jogar</string>
     <string name="next_challenge">Próximo desafio</string>
     <string name="finish">Finalizar</string>

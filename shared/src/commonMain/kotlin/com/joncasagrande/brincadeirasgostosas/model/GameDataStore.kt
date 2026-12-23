@@ -2,7 +2,6 @@ package com.joncasagrande.brincadeirasgostosas.model
 
 import com.russhwolf.settings.Settings
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -38,6 +37,10 @@ class GameDataStore(
         )
     }
 
+    fun clearChallenges() {
+        settings.remove(CHALLENGES_KEY)
+    }
+
     fun loadTimerDurationSeconds(): Int =
         settings.getInt(TIMER_DURATION_SECONDS_KEY, DEFAULT_TIMER_DURATION_SECONDS)
 
@@ -46,11 +49,12 @@ class GameDataStore(
         settings.putInt(TIMER_DURATION_SECONDS_KEY, durationSeconds)
     }
 
-    private companion object {
-        const val PLAYERS_KEY = "players"
-        const val CHALLENGES_KEY = "challenges"
-        const val TIMER_DURATION_SECONDS_KEY = "timer_duration_seconds"
-        const val DEFAULT_TIMER_DURATION_SECONDS = 60
+    companion object {
+        const val DEFAULT_TIMER_DURATION_SECONDS = 30
+
+        private const val PLAYERS_KEY = "players"
+        private const val CHALLENGES_KEY = "challenges"
+        private const val TIMER_DURATION_SECONDS_KEY = "timer_duration_seconds"
     }
 }
 

@@ -12,10 +12,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.arkivanov.decompose.DefaultComponentContext
+import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.joncasagrande.brincadeirasgostosas.BrincadeirasGostosasTheme
 import com.joncasagrande.brincadeirasgostosas.model.Gender
 import com.joncasagrande.brincadeirasgostosas.model.Orientation
 import com.joncasagrande.brincadeirasgostosas.model.Player
+import com.joncasagrande.brincadeirasgostosas.navigation.SettingsComponent
+import com.joncasagrande.brincadeirasgostosas.ui.SettingsScreen
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -196,5 +200,32 @@ class ComposeComponentsTest {
         composeRule.onNodeWithText("Save").performClick()
 
         assertEquals(listOf("Jordan", "Homosexual", "Female"), savedPlayer)
+    }
+
+    @Test
+    fun resetOnlyRunsAfterConfirmation() {
+        var resetCount = 0
+        val component = SettingsComponent(
+            componentContext = DefaultComponentContext(LifecycleRegistry()),
+            onBackClick = {},
+            onPlayerClick = {},
+            onChallengesClick = {},
+            onTimerClick = {},
+            onResetClick = { resetCount++ }
+        )
+        composeRule.setContent {
+            BrincadeirasGostosasTheme {
+                SettingsScreen(component)
+            }
+        }
+
+        composeRule.onNodeWithText("Reset").performClick()
+        composeRule.onNodeWithText("Confirm reset").assertIsDisplayed()
+        composeRule.onNodeWithText("Cancel").performClick()
+        assertEquals(0, resetCount)
+
+        composeRule.onNodeWithText("Reset").performClick()
+        composeRule.onNodeWithText("Confirm").performClick()
+        assertEquals(1, resetCount)
     }
 }

@@ -6,6 +6,7 @@ import com.arkivanov.decompose.value.Value
 import com.joncasagrande.brincadeirasgostosas.model.Categories
 import com.joncasagrande.brincadeirasgostosas.model.Challenge
 import com.joncasagrande.brincadeirasgostosas.model.Gender
+import com.joncasagrande.brincadeirasgostosas.model.GameDataStore
 import com.joncasagrande.brincadeirasgostosas.model.Orientation
 import com.joncasagrande.brincadeirasgostosas.model.Player
 import kotlin.time.TimeMark
@@ -36,7 +37,7 @@ class PlayComponent(
     componentContext: ComponentContext,
     private val players: List<Player>,
     private val challenges: List<Challenge>,
-    private val timerDurationSeconds: Int = 60,
+    private val timerDurationSeconds: Int = GameDataStore.DEFAULT_TIMER_DURATION_SECONDS,
     startingActorIndex: Int = 0,
     private val onActorIndexChanged: (Int) -> Unit = {},
     private val onGoBack: () -> Unit

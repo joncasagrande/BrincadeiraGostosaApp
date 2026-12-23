@@ -11,6 +11,9 @@
     <string name="add_challenge">Add Challenge</string>
     <string name="players">Players</string>
     <string name="reset">Reset</string>
+    <string name="reset_confirmation_title">Confirm reset</string>
+    <string name="reset_confirmation_message">This will clear all saved players and custom challenges and reset the timer to 0:30. Default challenges will be kept. Continue?</string>
+    <string name="confirm_reset">Confirm</string>
     <string name="play">Play</string>
     <string name="next_challenge">Next Challenge</string>
     <string name="finish">Finish</string>

@@ -5,15 +5,21 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -22,8 +28,12 @@ import brincadeirasgostosas.shared.generated.resources.Res
 import brincadeirasgostosas.shared.generated.resources.ic_chevron_left
 import brincadeirasgostosas.shared.generated.resources.back
 import brincadeirasgostosas.shared.generated.resources.challenges
+import brincadeirasgostosas.shared.generated.resources.cancel
+import brincadeirasgostosas.shared.generated.resources.confirm_reset
 import brincadeirasgostosas.shared.generated.resources.players
 import brincadeirasgostosas.shared.generated.resources.reset
+import brincadeirasgostosas.shared.generated.resources.reset_confirmation_message
+import brincadeirasgostosas.shared.generated.resources.reset_confirmation_title
 import brincadeirasgostosas.shared.generated.resources.settings
 import brincadeirasgostosas.shared.generated.resources.timer_duration
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
@@ -51,6 +61,7 @@ private fun SettingsView(
     onTimerClick: () -> Unit,
     onResetClick: () -> Unit
 ) {
+    var showResetConfirmation by remember { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     Scaffold(
         // snackbarHost = snackBarHost,
@@ -108,10 +119,33 @@ private fun SettingsView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(all = DEFAULT_PADDING),
-                onClick = { onResetClick() }) {
+                onClick = { showResetConfirmation = true }) {
                 Text(stringResource(Res.string.reset))
             }
         }
+    }
+
+    if (showResetConfirmation) {
+        AlertDialog(
+            onDismissRequest = { showResetConfirmation = false },
+            title = { Text(stringResource(Res.string.reset_confirmation_title)) },
+            text = { Text(stringResource(Res.string.reset_confirmation_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showResetConfirmation = false
+                        onResetClick()
+                    }
+                ) {
+                    Text(stringResource(Res.string.confirm_reset))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showResetConfirmation = false }) {
+                    Text(stringResource(Res.string.cancel))
+                }
+            }
+        )
     }
 }
 

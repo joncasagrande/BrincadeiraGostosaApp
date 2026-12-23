@@ -22,14 +22,17 @@ class RootComponent(
     private val listPlayer = dataStore.loadPlayers().toMutableList()
     private var nextActorIndex = 0
     private var timerDurationSeconds = dataStore.loadTimerDurationSeconds()
+    private var bundledChallenges: List<Challenge>? = null
     private val _challenges = MutableValue<List<Challenge>>(emptyList())
     val challenges: Value<List<Challenge>> = _challenges
     private var challengesPreloaded = false
 
     suspend fun preloadChallenges() {
         if (!challengesPreloaded) {
+            val defaultChallenges = loadBundledChallenges()
+            bundledChallenges = defaultChallenges
             val storedChallenges = dataStore.loadChallenges()
-            val challenges = storedChallenges ?: loadBundledChallenges()
+            val challenges = storedChallenges ?: defaultChallenges
             _challenges.value = challenges
             if (storedChallenges == null) {
                 dataStore.saveChallenges(challenges)
@@ -67,7 +70,10 @@ class RootComponent(
                     onPlayerClick = { navigation.pushNew(Configuration.Players) },
                     onChallengesClick = { navigation.pushNew(Configuration.Challenges) },
                     onTimerClick = { navigation.pushNew(Configuration.Timer) },
-                    onResetClick = { navigation.pop() },
+                    onResetClick = {
+                        resetUserData()
+                        navigation.pop()
+                    },
                 )
             )
 
@@ -136,6 +142,23 @@ class RootComponent(
                     }
                 )
             )
+        }
+    }
+
+    private fun resetUserData() {
+        listPlayer.clear()
+        dataStore.savePlayers(listPlayer)
+
+        timerDurationSeconds = GameDataStore.DEFAULT_TIMER_DURATION_SECONDS
+        dataStore.saveTimerDurationSeconds(timerDurationSeconds)
+
+        val defaultChallenges = bundledChallenges
+        if (defaultChallenges == null) {
+            _challenges.value = emptyList()
+            dataStore.clearChallenges()
+        } else {
+            _challenges.value = defaultChallenges
+            dataStore.saveChallenges(defaultChallenges)
         }
     }
 
