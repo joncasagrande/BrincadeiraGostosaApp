@@ -9,6 +9,7 @@
     <string name="no_players_added">Nenhum jogador adicionado</string>
     <string name="challenges">Desafios</string>
     <string name="add_challenge">Adicionar desafio</string>
+    <string name="edit_challenge">Editar desafio</string>
     <string name="players">Jogadores</string>
     <string name="reset">Redefinir</string>
     <string name="reset_confirmation_title">Confirmar redefinição</string>
@@ -33,8 +34,10 @@
     <string name="orientation_bisexual">Bissexual</string>
     <string name="gender_male">Masculino</string>
     <string name="gender_female">Feminino</string>
-    <string name="challenge_text">Texto do desafio</string>
+    <string name="challenge_text">Descreva o desafio...</string>
     <string name="category">Categoria</string>
+    <string name="all_categories">Todas as categorias</string>
+    <string name="filter_by_category">Filtrar por categoria</string>
     <string name="actor_gender">Gênero de quem faz</string>
     <string name="target_gender">Gênero de quem recebe</string>
     <string name="allow_self">Permitir auto direcionamento</string>

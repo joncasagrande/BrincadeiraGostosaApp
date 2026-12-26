@@ -109,6 +109,14 @@ class RootComponent(
                         _challenges.value += challenge
                         dataStore.saveChallenges(_challenges.value)
                     },
+                    onUpdateClick = { challenge ->
+                        val index = _challenges.value.indexOfFirst { it.id == challenge.id }
+                        check(index >= 0) { "Cannot update missing challenge: ${challenge.id}" }
+                        _challenges.value = _challenges.value.toMutableList().apply {
+                            set(index, challenge)
+                        }
+                        dataStore.saveChallenges(_challenges.value)
+                    },
                     onRemoveClick = { challenge ->
                         _challenges.value -= challenge
                         dataStore.saveChallenges(_challenges.value)

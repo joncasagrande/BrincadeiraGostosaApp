@@ -1,7 +1,6 @@
 package com.joncasagrande.brincadeirasgostosas.navigation
 
 import com.arkivanov.decompose.ComponentContext
-import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.joncasagrande.brincadeirasgostosas.events.ChallengeEvents
 import com.joncasagrande.brincadeirasgostosas.model.Challenge
@@ -11,11 +10,16 @@ class ChallengesComponent(
     val challengeState: Value<List<Challenge>>,
     val onBackClick: () -> Unit,
     val onAddClick: (Challenge) -> Unit,
+    val onUpdateClick: (Challenge) -> Unit,
     val onRemoveClick: (Challenge) -> Unit,
 ) : ComponentContext by componentContext {
 
     fun addChallenge(challenge: Challenge) {
         onAddClick(challenge)
+    }
+
+    fun updateChallenge(challenge: Challenge) {
+        onUpdateClick(challenge)
     }
 
     fun removeChallenge(challenge: Challenge) {

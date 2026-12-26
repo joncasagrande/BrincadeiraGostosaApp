@@ -1,7 +1,7 @@
 package com.joncasagrande.brincadeirasgostosas.model
 
 import androidx.compose.ui.graphics.Color
-
+const val ANY = "any"
 data class Challenge(
     val id: String,
     val allowSelf: Boolean,
@@ -14,7 +14,7 @@ data class Challenge(
     fun getTagList(): List<String> {
         val tags = mutableListOf<String>()
         if (category.description.isNotEmpty()) tags.add(category.description)
-        if (targetGender.isNotEmpty()) tags.add(targetGender)
+        if (targetGender.isNotEmpty() && targetGender != ANY ) tags.add(targetGender)
         return tags
     }
 

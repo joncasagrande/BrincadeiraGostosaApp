@@ -5,12 +5,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MediumTopAppBar
@@ -32,18 +32,22 @@ import brincadeirasgostosas.shared.generated.resources.Res
 import brincadeirasgostosas.shared.generated.resources.actor_gender
 import brincadeirasgostosas.shared.generated.resources.add
 import brincadeirasgostosas.shared.generated.resources.add_challenge
-import brincadeirasgostosas.shared.generated.resources.allow_self
+import brincadeirasgostosas.shared.generated.resources.all_categories
 import brincadeirasgostosas.shared.generated.resources.back
 import brincadeirasgostosas.shared.generated.resources.cancel
 import brincadeirasgostosas.shared.generated.resources.category
 import brincadeirasgostosas.shared.generated.resources.challenge_text
 import brincadeirasgostosas.shared.generated.resources.challenges
+import brincadeirasgostosas.shared.generated.resources.edit_challenge
+import brincadeirasgostosas.shared.generated.resources.filter_by_category
 import brincadeirasgostosas.shared.generated.resources.gender_any
 import brincadeirasgostosas.shared.generated.resources.gender_female
 import brincadeirasgostosas.shared.generated.resources.gender_male
+import brincadeirasgostosas.shared.generated.resources.ic_add
 import brincadeirasgostosas.shared.generated.resources.ic_chevron_left
+import brincadeirasgostosas.shared.generated.resources.ic_filter
+import brincadeirasgostosas.shared.generated.resources.save
 import brincadeirasgostosas.shared.generated.resources.target_gender
-import brincadeirasgostosas.shared.generated.resources.weight
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.joncasagrande.brincadeirasgostosas.compose.ChallengeCard
 import com.joncasagrande.brincadeirasgostosas.compose.DropdownField
@@ -61,6 +65,9 @@ fun ChallengeScreen(component: ChallengesComponent) {
     val challenges by component.challengeState.subscribeAsState()
 
     var showAddDialog by remember { mutableStateOf(false) }
+    var challengeToEdit by remember { mutableStateOf<Challenge?>(null) }
+    var showCategoryFilter by remember { mutableStateOf(false) }
+    var selectedCategory by remember { mutableStateOf<Categories?>(null) }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
     Scaffold(
@@ -71,6 +78,45 @@ fun ChallengeScreen(component: ChallengesComponent) {
             MediumTopAppBar(
                 title = { Text(stringResource(Res.string.challenges)) },
                 scrollBehavior = scrollBehavior,
+                actions = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(onClick = { showAddDialog = true }) {
+                            Icon(
+                                painter = painterResource(Res.drawable.ic_add),
+                                contentDescription = stringResource(Res.string.add_challenge)
+                            )
+                        }
+                        Box {
+                            IconButton(onClick = { showCategoryFilter = true }) {
+                                Icon(
+                                    painter = painterResource(Res.drawable.ic_filter),
+                                    contentDescription = stringResource(Res.string.filter_by_category)
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = showCategoryFilter,
+                                onDismissRequest = { showCategoryFilter = false }
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(Res.string.all_categories)) },
+                                    onClick = {
+                                        selectedCategory = null
+                                        showCategoryFilter = false
+                                    }
+                                )
+                                Categories.entries.forEach { category ->
+                                    DropdownMenuItem(
+                                        text = { Text(category.description) },
+                                        onClick = {
+                                            selectedCategory = category
+                                            showCategoryFilter = false
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                },
                 navigationIcon = {
                     IconButton(onClick = { component.onBackClick() }) {
                         Icon(
@@ -80,23 +126,6 @@ fun ChallengeScreen(component: ChallengesComponent) {
                     }
                 }
             )
-        },
-        bottomBar = {
-            Button(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(
-                        start = DEFAULT_PADDING,
-                        end = DEFAULT_PADDING,
-                        bottom = SMALL_SPACE
-                    ),
-                onClick = {
-                    showAddDialog = true
-                }
-            ) {
-                Text(stringResource(Res.string.add_challenge))
-            }
         }
     ) { paddingValues ->
         LazyColumn(
@@ -105,35 +134,52 @@ fun ChallengeScreen(component: ChallengesComponent) {
                 .padding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(SMALL_SPACE)
         ) {
-            val sortedChallenges = challenges.sortedBy { it.category.ordinal }
+            val sortedChallenges = challenges
+                .filter { selectedCategory == null || it.category == selectedCategory }
+                .sortedBy { it.category.ordinal }
 
             items(sortedChallenges.size, key = { it }) { index ->
                 Box(modifier = Modifier.padding(horizontal = DEFAULT_PADDING)) {
-                    ChallengeCard(challenge = sortedChallenges[index], onClick = {})
+                    val challenge = sortedChallenges[index]
+                    ChallengeCard(
+                        challenge = challenge,
+                        onClick = { challengeToEdit = challenge }
+                    )
                 }
             }
         }
     }
 
     if (showAddDialog) {
-        AddChallengeDialog(
+        ChallengeDialog(
+            challenge = null,
             onDismiss = { showAddDialog = false },
-            onAdd = component::addChallenge
+            onSave = component::addChallenge
+        )
+    }
+    challengeToEdit?.let { challenge ->
+        ChallengeDialog(
+            challenge = challenge,
+            onDismiss = { challengeToEdit = null },
+            onSave = component::updateChallenge
         )
     }
 }
 
 @Composable
-private fun AddChallengeDialog(
+private fun ChallengeDialog(
+    challenge: Challenge?,
     onDismiss: () -> Unit,
-    onAdd: (Challenge) -> Unit
+    onSave: (Challenge) -> Unit
 ) {
-    var text by remember { mutableStateOf("") }
-    var selectedCategory by remember { mutableStateOf(Categories.entries.first()) }
-    var actorGender by remember { mutableStateOf("any") }
-    var targetGender by remember { mutableStateOf("any") }
-    var weight by remember { mutableStateOf(1L) }
-    var allowSelf by remember { mutableStateOf(false) }
+    var text by remember(challenge?.id) { mutableStateOf(challenge?.text.orEmpty()) }
+    var selectedCategory by remember(challenge?.id) {
+        mutableStateOf(challenge?.category ?: Categories.entries.first())
+    }
+    var actorGender by remember(challenge?.id) { mutableStateOf(challenge?.actorGender ?: "any") }
+    var targetGender by remember(challenge?.id) { mutableStateOf(challenge?.targetGender ?: "any") }
+    var weight by remember(challenge?.id) { mutableStateOf(challenge?.weight ?: 1L) }
+    var allowSelf by remember(challenge?.id) { mutableStateOf(challenge?.allowSelf ?: false) }
     val categories = Categories.entries.map { it.description }
     val genderValues = listOf("any", "M", "F")
     val genderLabels = listOf(
@@ -144,7 +190,14 @@ private fun AddChallengeDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.add_challenge)) },
+        title = {
+            Text(
+                stringResource(
+                    if (challenge == null) Res.string.add_challenge
+                    else Res.string.edit_challenge
+                )
+            )
+        },
         text = {
             androidx.compose.foundation.layout.Column(
                 verticalArrangement = Arrangement.spacedBy(SMALL_SPACE)
@@ -179,27 +232,14 @@ private fun AddChallengeDialog(
                         targetGender = genderValues[genderLabels.indexOf(selected)]
                     }
                 )
-                DropdownField(
-                    label = stringResource(Res.string.weight),
-                    value = weight.toString(),
-                    options = listOf("1", "2"),
-                    onOptionSelected = { weight = it.toLong() }
-                )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(
-                        checked = allowSelf,
-                        onCheckedChange = { allowSelf = it }
-                    )
-                    Text(stringResource(Res.string.allow_self))
-                }
             }
         },
         confirmButton = {
             Button(
                 onClick = {
-                    onAdd(
+                    onSave(
                         Challenge(
-                            id = createChallengeId(),
+                            id = challenge?.id ?: createChallengeId(),
                             allowSelf = allowSelf,
                             text = text.trim(),
                             category = selectedCategory,
@@ -212,7 +252,12 @@ private fun AddChallengeDialog(
                 },
                 enabled = text.isNotBlank()
             ) {
-                Text(stringResource(Res.string.add))
+                Text(
+                    stringResource(
+                        if (challenge == null) Res.string.add
+                        else Res.string.save
+                    )
+                )
             }
         },
         dismissButton = {
