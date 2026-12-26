@@ -210,6 +210,7 @@ class ComposeComponentsTest {
             onBackClick = {},
             onPlayerClick = {},
             onChallengesClick = {},
+            onToysClick = {},
             onTimerClick = {},
             onResetClick = { resetCount++ }
         )

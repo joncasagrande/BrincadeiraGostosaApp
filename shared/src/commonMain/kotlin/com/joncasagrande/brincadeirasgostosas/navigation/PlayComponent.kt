@@ -218,7 +218,11 @@ class PlayComponent(
         matchesGender(challenge.actorGender, actor.gender) &&
             matchesGender(challenge.targetGender, target.gender) &&
             (challenge.allowSelf || actor !== target) &&
-            (challenge.toy == null || challenge.toy in availableToys)
+        (challenge.toy?.let { requiredToy ->
+            availableToys.any { toy ->
+                toy.name == requiredToy.name && toy.isActive.value
+            }
+        } ?: true)
 
     private fun matchesGender(challengeGender: String, playerGender: Gender): Boolean =
         challengeGender.isBlank() ||

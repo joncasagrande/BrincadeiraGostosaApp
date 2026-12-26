@@ -95,9 +95,16 @@ class PlayComponentTest {
             listOf(challengeWithToy),
             toys = listOf(Toy("Vibrator"))
         )
+        val inactiveToy = Toy("Vibrator").apply { isActive.value = false }
+        val inactiveToyComponent = playComponent(
+            players,
+            listOf(challengeWithToy),
+            toys = listOf(inactiveToy)
+        )
 
         assertEquals(PlayStatus.NO_COMPATIBLE_CHALLENGE, unavailableToyComponent.state.value.status)
         assertEquals("challenge", availableToyComponent.state.value.round?.challenge?.id)
+        assertEquals(PlayStatus.NO_COMPATIBLE_CHALLENGE, inactiveToyComponent.state.value.status)
     }
 
     @Test
