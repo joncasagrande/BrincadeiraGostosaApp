@@ -4,13 +4,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MediumTopAppBar
@@ -26,9 +24,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.text.style.TextAlign
 import brincadeirasgostosas.shared.generated.resources.Res
 import brincadeirasgostosas.shared.generated.resources.add_player
 import brincadeirasgostosas.shared.generated.resources.back
+import brincadeirasgostosas.shared.generated.resources.ic_add
 import brincadeirasgostosas.shared.generated.resources.ic_chevron_left
 import brincadeirasgostosas.shared.generated.resources.no_players_added
 import brincadeirasgostosas.shared.generated.resources.players_list
@@ -59,6 +59,14 @@ fun PlayerScreen(component: PlayerComponent) {
             MediumTopAppBar(
                 title = { Text(stringResource(Res.string.players_list)) },
                 scrollBehavior = scrollBehavior,
+                actions = {
+                    IconButton(onClick = { showAddDialog = true }) {
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_add),
+                            contentDescription = stringResource(Res.string.add_player)
+                        )
+                    }
+                },
                 navigationIcon = {
                     IconButton(onClick = { component.onBackClick() }) {
                         Icon(
@@ -68,23 +76,6 @@ fun PlayerScreen(component: PlayerComponent) {
                     }
                 }
             )
-        },
-        bottomBar = {
-            Button(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(
-                        start = DEFAULT_PADDING,
-                        end = DEFAULT_PADDING,
-                        bottom = DEFAULT_PADDING
-                    ),
-                onClick = {
-                    showAddDialog = true
-                }
-            ) {
-                Text(stringResource(Res.string.add_player))
-            }
         }
     ) { paddingValues ->
         if (playerList.isEmpty()) {
@@ -99,6 +90,7 @@ fun PlayerScreen(component: PlayerComponent) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(DEFAULT_PADDING),
+                    textAlign = TextAlign.Center
                 )
             }
         } else {

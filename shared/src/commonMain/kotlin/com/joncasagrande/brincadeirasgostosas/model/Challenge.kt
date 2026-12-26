@@ -10,11 +10,13 @@ data class Challenge(
     val actorGender: String,
     val targetGender: String,
     val weight: Long,
+    val toy: Toy? = null,
 ) {
     fun getTagList(): List<String> {
         val tags = mutableListOf<String>()
         if (category.description.isNotEmpty()) tags.add(category.description)
         if (targetGender.isNotEmpty() && targetGender != ANY ) tags.add(targetGender)
+        toy?.let { tags.add(it.name) }
         return tags
     }
 

@@ -8,12 +8,16 @@
     <string name="edit_player">Editar jogador</string>
     <string name="no_players_added">Nenhum jogador adicionado</string>
     <string name="challenges">Desafios</string>
+    <string name="toys">Brinquedos</string>
+    <string name="add_toys">Adicionar Brinquedos</string>
+    <string name="no_toys_added">Nenhum brinquedo adicionado ainda</string>
+    <string name="no_toy_selected">Nenhum brinquedo selecionado</string>
     <string name="add_challenge">Adicionar desafio</string>
     <string name="edit_challenge">Editar desafio</string>
     <string name="players">Jogadores</string>
     <string name="reset">Redefinir</string>
     <string name="reset_confirmation_title">Confirmar redefinição</string>
-    <string name="reset_confirmation_message">Isso apagará todos os jogadores salvos e desafios personalizados e redefinirá o timer para 0:30. Os desafios padrão serão mantidos. Deseja continuar?</string>
+    <string name="reset_confirmation_message">Isso apagará todos os jogadores, brinquedos e desafios personalizados e redefinirá o timer para 0:30. Os desafios padrão serão mantidos. Deseja continuar?</string>
     <string name="confirm_reset">Confirmar</string>
     <string name="play">Jogar</string>
     <string name="next_challenge">Próximo desafio</string>

@@ -8,12 +8,16 @@
     <string name="edit_player">Edit Player</string>
     <string name="no_players_added">No Players Added Yet</string>
     <string name="challenges">Challenges</string>
+    <string name="toys">Toys</string>
+    <string name="add_toys">Add Toys</string>
+    <string name="no_toys_added">No Toys Added Yet</string>
+    <string name="no_toy_selected">No toy selected</string>
     <string name="add_challenge">Add Challenge</string>
     <string name="edit_challenge">Edit Challenge</string>
     <string name="players">Players</string>
     <string name="reset">Reset</string>
     <string name="reset_confirmation_title">Confirm reset</string>
-    <string name="reset_confirmation_message">This will clear all saved players and custom challenges and reset the timer to 0:30. Default challenges will be kept. Continue?</string>
+    <string name="reset_confirmation_message">This will clear all saved players, toys, and custom challenges and reset the timer to 0:30. Default challenges will be kept. Continue?</string>
     <string name="confirm_reset">Confirm</string>
     <string name="play">Play</string>
     <string name="next_challenge">Next Challenge</string>

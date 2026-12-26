@@ -9,6 +9,7 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.joncasagrande.brincadeirasgostosas.model.Challenge
 import com.joncasagrande.brincadeirasgostosas.model.GameDataStore
+import com.joncasagrande.brincadeirasgostosas.model.Toy
 import com.joncasagrande.brincadeirasgostosas.model.loadBundledChallenges
 import kotlinx.serialization.Serializable
 
@@ -20,6 +21,8 @@ class RootComponent(
 
     private val dataStore = GameDataStore()
     private val listPlayer = dataStore.loadPlayers().toMutableList()
+    private val _toys = MutableValue<List<Toy>>(dataStore.loadToys())
+    private val toys: Value<List<Toy>> = _toys
     private var nextActorIndex = 0
     private var timerDurationSeconds = dataStore.loadTimerDurationSeconds()
     private var bundledChallenges: List<Challenge>? = null
@@ -69,6 +72,7 @@ class RootComponent(
                     onBackClick = { navigation.pop() },
                     onPlayerClick = { navigation.pushNew(Configuration.Players) },
                     onChallengesClick = { navigation.pushNew(Configuration.Challenges) },
+                    onToysClick = { navigation.pushNew(Configuration.Toys) },
                     onTimerClick = { navigation.pushNew(Configuration.Timer) },
                     onResetClick = {
                         resetUserData()
@@ -104,6 +108,7 @@ class RootComponent(
                 ChallengesComponent(
                     componentContext = context,
                     challengeState = challenges,
+                    toyState = toys,
                     onBackClick = { navigation.pop() },
                     onAddClick = { challenge ->
                         _challenges.value += challenge
@@ -130,6 +135,7 @@ class RootComponent(
                     componentContext = context,
                     players = listPlayer.toList(),
                     challenges = challenges.value,
+                    availableToys = toys.value,
                     timerDurationSeconds = timerDurationSeconds,
                     startingActorIndex = nextActorIndex,
                     onActorIndexChanged = { nextActorIndex = it },
@@ -150,12 +156,33 @@ class RootComponent(
                     }
                 )
             )
+
+            is Configuration.Toys -> Child.Toys(
+                ToysComponent(
+                    componentContext = context,
+                    toyState = toys,
+                    onBackClick = { navigation.pop() },
+                    onAddClick = { toy ->
+                        _toys.value += toy
+                        dataStore.saveToys(_toys.value)
+                    },
+                    onToyUpdated = { previousToy, updatedToy ->
+                        val toyIndex = _toys.value.indexOf(previousToy)
+                        if (toyIndex >= 0) {
+                            _toys.value[toyIndex].isActive = updatedToy.isActive
+                        }
+                        dataStore.saveToys(_toys.value)
+                    }
+                )
+            )
         }
     }
 
     private fun resetUserData() {
         listPlayer.clear()
         dataStore.savePlayers(listPlayer)
+        _toys.value = emptyList()
+        dataStore.clearToys()
 
         timerDurationSeconds = GameDataStore.DEFAULT_TIMER_DURATION_SECONDS
         dataStore.saveTimerDurationSeconds(timerDurationSeconds)
@@ -178,6 +205,7 @@ class RootComponent(
         class Challenges(val component: ChallengesComponent, val listChallenges: MutableList<Challenge>) : Child()
         class Play(val component: PlayComponent) : Child()
         class Timer(val component: TimerComponent) : Child()
+        class Toys(val component: ToysComponent) : Child()
     }
 
 
@@ -200,5 +228,8 @@ class RootComponent(
 
         @Serializable
         data object Timer : Configuration()
+
+        @Serializable
+        data object Toys : Configuration()
     }
 }

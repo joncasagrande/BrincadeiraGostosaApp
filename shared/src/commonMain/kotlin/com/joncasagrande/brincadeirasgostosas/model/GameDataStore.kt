@@ -25,6 +25,23 @@ class GameDataStore(
         )
     }
 
+    fun loadToys(): List<Toy> =
+        settings.getStringOrNull(TOYS_KEY)
+            ?.let { json.decodeFromString<List<StoredToy>>(it) }
+            .orEmpty()
+            .map { it.toToy() }
+
+    fun saveToys(toys: List<Toy>) {
+        settings.putString(
+            TOYS_KEY,
+            json.encodeToString(toys.map(Toy::toStoredToy))
+        )
+    }
+
+    fun clearToys() {
+        settings.remove(TOYS_KEY)
+    }
+
     fun loadChallenges(): List<Challenge>? =
         settings.getStringOrNull(CHALLENGES_KEY)
             ?.let { json.decodeFromString<List<StoredChallenge>>(it) }
@@ -53,6 +70,7 @@ class GameDataStore(
         const val DEFAULT_TIMER_DURATION_SECONDS = 30
 
         private const val PLAYERS_KEY = "players"
+        private const val TOYS_KEY = "toys"
         private const val CHALLENGES_KEY = "challenges"
         private const val TIMER_DURATION_SECONDS_KEY = "timer_duration_seconds"
     }
@@ -67,6 +85,11 @@ private data class StoredPlayer(
 )
 
 @Serializable
+private data class StoredToy(
+    val name: String
+)
+
+@Serializable
 private data class StoredChallenge(
     val id: String,
     val allowSelf: Boolean,
@@ -74,7 +97,8 @@ private data class StoredChallenge(
     val category: String,
     val actorGender: String,
     val targetGender: String,
-    val weight: Long
+    val weight: Long,
+    val toyName: String? = null
 )
 
 private fun Player.toStoredPlayer() = StoredPlayer(
@@ -91,6 +115,10 @@ private fun StoredPlayer.toPlayer() = Player(
     isActive = androidx.compose.runtime.mutableStateOf(isActive)
 )
 
+private fun Toy.toStoredToy() = StoredToy(name = name)
+
+private fun StoredToy.toToy() = Toy(name = name)
+
 private fun Challenge.toStoredChallenge() = StoredChallenge(
     id = id,
     allowSelf = allowSelf,
@@ -98,7 +126,8 @@ private fun Challenge.toStoredChallenge() = StoredChallenge(
     category = category.description,
     actorGender = actorGender,
     targetGender = targetGender,
-    weight = weight
+    weight = weight,
+    toyName = toy?.name
 )
 
 private fun StoredChallenge.toChallenge() = Challenge(
@@ -110,5 +139,6 @@ private fun StoredChallenge.toChallenge() = Challenge(
     } ?: error("Unknown challenge category: $category"),
     actorGender = actorGender,
     targetGender = targetGender,
-    weight = weight
+    weight = weight,
+    toy = toyName?.let(::Toy)
 )

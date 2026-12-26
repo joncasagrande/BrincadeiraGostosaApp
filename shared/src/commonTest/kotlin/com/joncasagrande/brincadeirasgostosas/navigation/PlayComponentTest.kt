@@ -6,6 +6,7 @@ import com.joncasagrande.brincadeirasgostosas.model.Challenge
 import com.joncasagrande.brincadeirasgostosas.model.Gender
 import com.joncasagrande.brincadeirasgostosas.model.Orientation
 import com.joncasagrande.brincadeirasgostosas.model.Player
+import com.joncasagrande.brincadeirasgostosas.model.Toy
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -81,6 +82,25 @@ class PlayComponentTest {
     }
 
     @Test
+    fun toyChallengesRequireAnAvailableToy() {
+        val players = listOf(
+            player("Alex", orientation = Orientation.BISEXUAL),
+            player("Sam", Gender.FEMALE, Orientation.BISEXUAL)
+        )
+        val challengeWithToy = challenge(toy = Toy("Vibrator"))
+
+        val unavailableToyComponent = playComponent(players, listOf(challengeWithToy))
+        val availableToyComponent = playComponent(
+            players,
+            listOf(challengeWithToy),
+            toys = listOf(Toy("Vibrator"))
+        )
+
+        assertEquals(PlayStatus.NO_COMPATIBLE_CHALLENGE, unavailableToyComponent.state.value.status)
+        assertEquals("challenge", availableToyComponent.state.value.round?.challenge?.id)
+    }
+
+    @Test
     fun advancingPastTheLastCategoryFinishesAndReturnsToPreviousScreen() {
         var backCalls = 0
         val component = PlayComponent(
@@ -106,11 +126,13 @@ class PlayComponentTest {
     private fun playComponent(
         players: List<Player>,
         challenges: List<Challenge>,
+        toys: List<Toy> = emptyList(),
         onActorIndexChanged: (Int) -> Unit = {}
     ) = PlayComponent(
         componentContext = testComponentContext(),
         players = players,
         challenges = challenges,
+        availableToys = toys,
         onActorIndexChanged = onActorIndexChanged,
         onGoBack = {}
     )
@@ -126,7 +148,8 @@ class PlayComponentTest {
         id: String = "challenge",
         actorGender: String = "",
         targetGender: String = "",
-        weight: Long = 1L
+        weight: Long = 1L,
+        toy: Toy? = null
     ) = Challenge(
         id = id,
         allowSelf = false,
@@ -134,6 +157,7 @@ class PlayComponentTest {
         category = Categories.WARMUP,
         actorGender = actorGender,
         targetGender = targetGender,
-        weight = weight
+        weight = weight,
+        toy = toy
     )
 }

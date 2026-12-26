@@ -36,6 +36,7 @@ import brincadeirasgostosas.shared.generated.resources.reset_confirmation_messag
 import brincadeirasgostosas.shared.generated.resources.reset_confirmation_title
 import brincadeirasgostosas.shared.generated.resources.settings
 import brincadeirasgostosas.shared.generated.resources.timer_duration
+import brincadeirasgostosas.shared.generated.resources.toys
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.events.ConfigEvents
 import com.joncasagrande.brincadeirasgostosas.navigation.SettingsComponent
@@ -48,6 +49,7 @@ fun SettingsScreen(component: SettingsComponent) {
         onBackClick = { component.onEvent(ConfigEvents.onBackClick) },
         onPlayerClick = { component.onEvent(ConfigEvents.onPlayerClick) },
         onChallengesClick = { component.onEvent(ConfigEvents.onChallengesClick) },
+        onToysClick = { component.onEvent(ConfigEvents.onToysClick) },
         onTimerClick = { component.onEvent(ConfigEvents.onTimerClick) },
         onResetClick = { component.onEvent(ConfigEvents.onResetClick) }
     )
@@ -58,6 +60,7 @@ private fun SettingsView(
     onBackClick: () -> Unit,
     onPlayerClick: () -> Unit,
     onChallengesClick: () -> Unit,
+    onToysClick: () -> Unit,
     onTimerClick: () -> Unit,
     onResetClick: () -> Unit
 ) {
@@ -104,6 +107,14 @@ private fun SettingsView(
                     .padding(all = DEFAULT_PADDING),
                 onClick = { onChallengesClick() }) {
                 Text(stringResource(Res.string.challenges))
+            }
+            Button(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(all = DEFAULT_PADDING),
+                onClick = onToysClick
+            ) {
+                Text(stringResource(Res.string.toys))
             }
 
             Button(
@@ -156,6 +167,7 @@ fun SettingsScreenPreview() {
         onBackClick = {},
         onPlayerClick = {},
         onChallengesClick = {},
+        onToysClick = {},
         onTimerClick = {},
         onResetClick = {}
     )

@@ -9,6 +9,7 @@ import com.joncasagrande.brincadeirasgostosas.model.Gender
 import com.joncasagrande.brincadeirasgostosas.model.GameDataStore
 import com.joncasagrande.brincadeirasgostosas.model.Orientation
 import com.joncasagrande.brincadeirasgostosas.model.Player
+import com.joncasagrande.brincadeirasgostosas.model.Toy
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
@@ -37,6 +38,7 @@ class PlayComponent(
     componentContext: ComponentContext,
     private val players: List<Player>,
     private val challenges: List<Challenge>,
+    private val availableToys: List<Toy> = emptyList(),
     private val timerDurationSeconds: Int = GameDataStore.DEFAULT_TIMER_DURATION_SECONDS,
     startingActorIndex: Int = 0,
     private val onActorIndexChanged: (Int) -> Unit = {},
@@ -215,7 +217,8 @@ class PlayComponent(
     ): Boolean =
         matchesGender(challenge.actorGender, actor.gender) &&
             matchesGender(challenge.targetGender, target.gender) &&
-            (challenge.allowSelf || actor !== target)
+            (challenge.allowSelf || actor !== target) &&
+            (challenge.toy == null || challenge.toy in availableToys)
 
     private fun matchesGender(challengeGender: String, playerGender: Gender): Boolean =
         challengeGender.isBlank() ||

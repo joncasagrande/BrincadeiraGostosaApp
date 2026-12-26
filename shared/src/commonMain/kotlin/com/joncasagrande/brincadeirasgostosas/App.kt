@@ -12,6 +12,7 @@ import com.joncasagrande.brincadeirasgostosas.ui.PlayScreen
 import com.joncasagrande.brincadeirasgostosas.ui.PlayerScreen
 import com.joncasagrande.brincadeirasgostosas.ui.SettingsScreen
 import com.joncasagrande.brincadeirasgostosas.ui.TimerScreen
+import com.joncasagrande.brincadeirasgostosas.ui.ToysScreen
 
 @Composable
 fun App(root: RootComponent) {
@@ -45,9 +46,8 @@ fun App(root: RootComponent) {
                 is RootComponent.Child.Timer -> {
                     TimerScreen(instance.component)
                 }
-
-                else -> {
-                    // Handle other child components if needed
+                is RootComponent.Child.Toys -> {
+                    ToysScreen(instance.component)
                 }
             }
         }

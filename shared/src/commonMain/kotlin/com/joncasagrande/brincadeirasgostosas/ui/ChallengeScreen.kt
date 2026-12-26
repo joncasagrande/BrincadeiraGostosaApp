@@ -46,8 +46,10 @@ import brincadeirasgostosas.shared.generated.resources.gender_male
 import brincadeirasgostosas.shared.generated.resources.ic_add
 import brincadeirasgostosas.shared.generated.resources.ic_chevron_left
 import brincadeirasgostosas.shared.generated.resources.ic_filter
+import brincadeirasgostosas.shared.generated.resources.no_toy_selected
 import brincadeirasgostosas.shared.generated.resources.save
 import brincadeirasgostosas.shared.generated.resources.target_gender
+import brincadeirasgostosas.shared.generated.resources.toys
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.joncasagrande.brincadeirasgostosas.compose.ChallengeCard
 import com.joncasagrande.brincadeirasgostosas.compose.DropdownField
@@ -55,6 +57,7 @@ import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.compose.utils.SMALL_SPACE
 import com.joncasagrande.brincadeirasgostosas.model.Categories
 import com.joncasagrande.brincadeirasgostosas.model.Challenge
+import com.joncasagrande.brincadeirasgostosas.model.Toy
 import com.joncasagrande.brincadeirasgostosas.navigation.ChallengesComponent
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -63,6 +66,7 @@ import kotlin.random.Random
 @Composable
 fun ChallengeScreen(component: ChallengesComponent) {
     val challenges by component.challengeState.subscribeAsState()
+    val toys by component.toyState.subscribeAsState()
 
     var showAddDialog by remember { mutableStateOf(false) }
     var challengeToEdit by remember { mutableStateOf<Challenge?>(null) }
@@ -153,6 +157,7 @@ fun ChallengeScreen(component: ChallengesComponent) {
     if (showAddDialog) {
         ChallengeDialog(
             challenge = null,
+            toys = toys,
             onDismiss = { showAddDialog = false },
             onSave = component::addChallenge
         )
@@ -160,6 +165,7 @@ fun ChallengeScreen(component: ChallengesComponent) {
     challengeToEdit?.let { challenge ->
         ChallengeDialog(
             challenge = challenge,
+            toys = toys,
             onDismiss = { challengeToEdit = null },
             onSave = component::updateChallenge
         )
@@ -169,6 +175,7 @@ fun ChallengeScreen(component: ChallengesComponent) {
 @Composable
 private fun ChallengeDialog(
     challenge: Challenge?,
+    toys: List<Toy>,
     onDismiss: () -> Unit,
     onSave: (Challenge) -> Unit
 ) {
@@ -180,6 +187,7 @@ private fun ChallengeDialog(
     var targetGender by remember(challenge?.id) { mutableStateOf(challenge?.targetGender ?: "any") }
     var weight by remember(challenge?.id) { mutableStateOf(challenge?.weight ?: 1L) }
     var allowSelf by remember(challenge?.id) { mutableStateOf(challenge?.allowSelf ?: false) }
+    var selectedToy by remember(challenge?.id) { mutableStateOf(challenge?.toy) }
     val categories = Categories.entries.map { it.description }
     val genderValues = listOf("any", "M", "F")
     val genderLabels = listOf(
@@ -232,6 +240,17 @@ private fun ChallengeDialog(
                         targetGender = genderValues[genderLabels.indexOf(selected)]
                     }
                 )
+                if (toys.isNotEmpty()) {
+                    DropdownField(
+                        label = stringResource(Res.string.toys),
+                        value = selectedToy?.name
+                            ?: stringResource(Res.string.no_toy_selected),
+                        options = toys.map { it.name },
+                        onOptionSelected = { selected ->
+                            selectedToy = toys.firstOrNull { it.name == selected }
+                        }
+                    )
+                }
             }
         },
         confirmButton = {
@@ -245,7 +264,8 @@ private fun ChallengeDialog(
                             category = selectedCategory,
                             actorGender = actorGender,
                             targetGender = targetGender,
-                            weight = weight
+                            weight = weight,
+                            toy = selectedToy
                         )
                     )
                     onDismiss()

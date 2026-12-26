@@ -4,10 +4,12 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.Value
 import com.joncasagrande.brincadeirasgostosas.events.ChallengeEvents
 import com.joncasagrande.brincadeirasgostosas.model.Challenge
+import com.joncasagrande.brincadeirasgostosas.model.Toy
 
 class ChallengesComponent(
     componentContext: ComponentContext,
     val challengeState: Value<List<Challenge>>,
+    val toyState: Value<List<Toy>>,
     val onBackClick: () -> Unit,
     val onAddClick: (Challenge) -> Unit,
     val onUpdateClick: (Challenge) -> Unit,
