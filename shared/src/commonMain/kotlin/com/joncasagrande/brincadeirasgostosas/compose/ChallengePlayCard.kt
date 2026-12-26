@@ -18,7 +18,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import brincadeirasgostosas.shared.generated.resources.Res
-import brincadeirasgostosas.shared.generated.resources.finish
 import brincadeirasgostosas.shared.generated.resources.next_challenge
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
 import com.joncasagrande.brincadeirasgostosas.model.Categories
@@ -32,7 +31,6 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun ChallengePlayCard(
     round: GameRound,
-    isLastCategory: Boolean = false,
     nextCategory: () -> Unit
 ) {
     Card(

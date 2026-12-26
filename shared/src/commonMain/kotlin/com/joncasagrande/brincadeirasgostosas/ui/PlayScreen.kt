@@ -1,7 +1,6 @@
 package com.joncasagrande.brincadeirasgostosas.ui
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,7 +34,6 @@ import brincadeirasgostosas.shared.generated.resources.ic_chevron_left
 import brincadeirasgostosas.shared.generated.resources.game_completed
 import brincadeirasgostosas.shared.generated.resources.need_two_active_players
 import brincadeirasgostosas.shared.generated.resources.next_category
-import brincadeirasgostosas.shared.generated.resources.next_challenge
 import brincadeirasgostosas.shared.generated.resources.no_compatible_challenge
 import brincadeirasgostosas.shared.generated.resources.play
 import brincadeirasgostosas.shared.generated.resources.time_up
@@ -50,6 +48,7 @@ import com.joncasagrande.brincadeirasgostosas.navigation.PlayStatus
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun PlayScreen(component: PlayComponent) {
@@ -60,7 +59,7 @@ fun PlayScreen(component: PlayComponent) {
 
     LaunchedEffect(state.isTimerRunning) {
         while (component.state.value.isTimerRunning) {
-            delay(250)
+            delay(250.milliseconds)
             component.updateTimer()
         }
     }
@@ -119,7 +118,6 @@ fun PlayScreen(component: PlayComponent) {
                             ) {
                                 ChallengePlayCard(
                                     round = round,
-                                    isLastCategory = isLastCategory,
                                     nextCategory = component::nextChallenge
                                 )
                                 state.timerRemainingSeconds?.let { remainingSeconds ->
