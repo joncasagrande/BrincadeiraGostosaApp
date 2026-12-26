@@ -2,6 +2,7 @@ package com.joncasagrande.brincadeirasgostosas.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,9 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import brincadeirasgostosas.shared.generated.resources.Res
@@ -75,7 +74,13 @@ fun PlayScreen(component: PlayComponent) {
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text(state.category?.description ?: stringResource(Res.string.play)) },
+                title = {
+                    Text(
+                        text = state.category?.description ?: stringResource(Res.string.play),
+                        color = state.round?.challenge?.getChallengeColor()
+                            ?: MaterialTheme.colorScheme.onSurface
+                    )
+                },
                 scrollBehavior = scrollBehavior,
                 navigationIcon = {
                     IconButton(onClick = component::onBackClick) {
@@ -100,46 +105,48 @@ fun PlayScreen(component: PlayComponent) {
                 PlayStatus.READY -> {
                     val round = state.round
                     if (round != null) {
-                        Column {
-                            val challengeColor = round.challenge.getChallengeColor()
-                            val glowRadius = with(LocalDensity.current) { 320.dp.toPx() }
-                            Box(
+                        val challengeColor = round.challenge.getChallengeColor()
+                        Column(
+                            modifier = Modifier.fillMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Column(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .background(
-                                        Brush.radialGradient(
-                                            colors = listOf(
-                                                challengeColor.copy(alpha = 0.48f),
-                                                challengeColor.copy(alpha = 0.22f),
-                                                Color.Transparent
-                                            ),
-                                            radius = glowRadius
-                                        )
-                                    )
-                                    .padding(12.dp)
+                                    .weight(1f)
+                                    .fillMaxWidth(),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center
                             ) {
                                 ChallengePlayCard(
                                     round = round,
                                     isLastCategory = isLastCategory,
                                     nextCategory = component::nextChallenge
                                 )
-                            }
-
-                            state.timerRemainingSeconds?.let { remainingSeconds ->
-                                Text(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(top = DEFAULT_PADDING),
-                                    text = if (remainingSeconds == 0) {
-                                        stringResource(Res.string.time_up)
-                                    } else {
-                                        "${(remainingSeconds / 60).toString().padStart(2, '0')}:" +
-                                            (remainingSeconds % 60).toString().padStart(2, '0')
-                                    },
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    textAlign = TextAlign.Center
-                                )
+                                state.timerRemainingSeconds?.let { remainingSeconds ->
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(top = DEFAULT_PADDING)
+                                            .border(
+                                                border = BorderStroke(2.dp, challengeColor),
+                                                shape = MaterialTheme.shapes.medium
+                                            )
+                                            .padding(vertical = DEFAULT_PADDING),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            text = if (remainingSeconds == 0) {
+                                                stringResource(Res.string.time_up)
+                                            } else {
+                                                "${(remainingSeconds / 60).toString().padStart(2, '0')}:" +
+                                                    (remainingSeconds % 60).toString().padStart(2, '0')
+                                            },
+                                            style = MaterialTheme.typography.headlineMedium,
+                                            color = challengeColor,
+                                            textAlign = TextAlign.Center
+                                        )
+                                    }
+                                }
                             }
 
                             OutlinedButton(
@@ -147,13 +154,20 @@ fun PlayScreen(component: PlayComponent) {
                                     .fillMaxWidth()
                                     .padding(all = DEFAULT_PADDING),
                                 onClick = component::nextCategory,
-                                border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
+                                border = BorderStroke(2.dp,
+                                    state.round?.challenge?.getChallengeColor() ?: MaterialTheme.colorScheme.onSurface),
                                 colors = ButtonDefaults.outlinedButtonColors(
                                     containerColor = Color.Transparent,
-                                    contentColor = MaterialTheme.colorScheme.primary
+                                    contentColor = state.round?.challenge?.getChallengeColor()
+                                        ?: MaterialTheme.colorScheme.onSurface
                                 )
                             ) {
-                                Text(stringResource(if (isLastCategory) Res.string.finish else Res.string.next_category))
+                                Text(
+                                    stringResource(
+                                        if (isLastCategory) Res.string.finish
+                                        else Res.string.next_category
+                                    )
+                                )
                             }
                         }
                     }

@@ -72,7 +72,7 @@ fun ChallengePlayCard(
                     onClick = { nextCategory() },
                     colors = ButtonDefaults.outlinedButtonColors(
                         containerColor = Color.Black,
-                        contentColor = MaterialTheme.colorScheme.primary
+                        contentColor = round.challenge.getChallengeColor()
                     )
                 ) {
                     Text(stringResource(Res.string.next_challenge))
@@ -91,7 +91,7 @@ fun ChallengePlayCardPreview() {
         text = "Sample Challenge",
         id = "9812hs",
         allowSelf = true,
-        category = Categories.MASTURBATION,
+        category = Categories.WARMUP,
         actorGender = "Male",
         targetGender = "Female",
         weight = 1,
