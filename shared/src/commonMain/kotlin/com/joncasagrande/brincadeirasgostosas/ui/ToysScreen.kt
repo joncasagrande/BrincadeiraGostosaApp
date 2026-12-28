@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import brincadeirasgostosas.shared.generated.resources.Res
 import brincadeirasgostosas.shared.generated.resources.add
 import brincadeirasgostosas.shared.generated.resources.add_toys
@@ -80,7 +81,13 @@ fun ToysScreen(component: ToysComponent) {
                     .padding(paddingValues),
                 contentAlignment = Alignment.Center
             ) {
-                Text(stringResource(Res.string.no_toys_added))
+                Text(
+                    text = stringResource(Res.string.no_toys_added),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(DEFAULT_PADDING),
+                    textAlign = TextAlign.Center
+                )
             }
         } else {
             LazyVerticalGrid(

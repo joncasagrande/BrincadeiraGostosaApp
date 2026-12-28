@@ -58,6 +58,7 @@ import com.joncasagrande.brincadeirasgostosas.compose.utils.SMALL_SPACE
 import com.joncasagrande.brincadeirasgostosas.model.Categories
 import com.joncasagrande.brincadeirasgostosas.model.Challenge
 import com.joncasagrande.brincadeirasgostosas.model.Toy
+import com.joncasagrande.brincadeirasgostosas.compose.toyName
 import com.joncasagrande.brincadeirasgostosas.navigation.ChallengesComponent
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -195,6 +196,7 @@ private fun ChallengeDialog(
         stringResource(Res.string.gender_male),
         stringResource(Res.string.gender_female)
     )
+    val toyOptions = toys.map { toyName(it) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -243,11 +245,12 @@ private fun ChallengeDialog(
                 if (toys.isNotEmpty()) {
                     DropdownField(
                         label = stringResource(Res.string.toys),
-                        value = selectedToy?.name
+                        value = selectedToy?.let { toyName(it) }
                             ?: stringResource(Res.string.no_toy_selected),
-                        options = toys.map { it.name },
+                        options = toyOptions,
                         onOptionSelected = { selected ->
-                            selectedToy = toys.firstOrNull { it.name == selected }
+                            val selectedIndex = toyOptions.indexOf(selected)
+                            selectedToy = toys.getOrNull(selectedIndex)
                         }
                     )
                 }

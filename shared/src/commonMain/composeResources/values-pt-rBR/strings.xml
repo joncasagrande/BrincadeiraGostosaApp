@@ -52,4 +52,14 @@
     <string name="time_up">O tempo acabou!</string>
     <string name="timer_duration">Duração do timer</string>
     <string name="save_timer_duration">Salvar duração</string>
+    <string name="toy_vibrator">Vibrador</string>
+    <string name="toy_onahole">Onahole</string>
+    <string name="toy_butt_plug">Plug anal</string>
+    <string name="toy_blindfold">Venda</string>
+    <string name="toy_wrist_cuffs">Algemas de pulso</string>
+    <string name="toy_flogger">Açoitador</string>
+    <string name="toy_anal_beads">Miçangas anais</string>
+    <string name="toy_ball_gag">Mordaça</string>
+    <string name="toy_dildo">Dildo</string>
+    <string name="toy_rope">Corda</string>
 </resources>

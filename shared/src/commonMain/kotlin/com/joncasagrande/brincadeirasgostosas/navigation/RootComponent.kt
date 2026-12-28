@@ -181,8 +181,9 @@ class RootComponent(
     private fun resetUserData() {
         listPlayer.clear()
         dataStore.savePlayers(listPlayer)
-        _toys.value = emptyList()
-        dataStore.clearToys()
+        val defaultToys = Toy.defaultToys()
+        _toys.value = defaultToys
+        dataStore.saveToys(defaultToys)
 
         timerDurationSeconds = GameDataStore.DEFAULT_TIMER_DURATION_SECONDS
         dataStore.saveTimerDurationSeconds(timerDurationSeconds)

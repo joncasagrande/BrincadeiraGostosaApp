@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,6 +25,8 @@ fun ChallengeCard(
     challenge: Challenge,
     onClick: () -> Unit
 ) {
+    val toyLocalizedName = challenge.toy?.let { toyName(it) }
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -46,7 +47,9 @@ fun ChallengeCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(SMALL_SPACE)
             ) {
-                items(challenge.getTagList()) { tag ->
+                val tags = challenge.getTagList()
+                items(tags.size) { index ->
+                    val tag = if (tags[index] == challenge.toy?.name) toyLocalizedName ?: tags[index] else tags[index]
                     Chip(text = tag)
                 }
             }

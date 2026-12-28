@@ -56,6 +56,44 @@ class ModelTest {
         assertEquals(false, player.isActive.value)
     }
 
+    @Test
+    fun defaultToysIncludeNamesAndImages() {
+        val toys = Toy.defaultToys()
+
+        assertEquals(10, toys.size)
+        assertEquals(
+            setOf(
+                "Vibrador",
+                "Onahole",
+                "Plug anal",
+                "Venda",
+                "Algemas de pulso",
+                "Açoitador",
+                "Miçangas anais",
+                "Mordaça",
+                "Dildo",
+                "Corda",
+            ),
+            toys.map { it.name }.toSet()
+        )
+        assertEquals(false, toys.any { it.imageKey == ToyImage.DEFAULT })
+        assertEquals(
+            setOf(
+                ToyNameKeys.VIBRATOR,
+                ToyNameKeys.ONAHOLE,
+                ToyNameKeys.BUTT_PLUG,
+                ToyNameKeys.BLINDFOLD,
+                ToyNameKeys.WRIST_CUFFS,
+                ToyNameKeys.FLOGGER,
+                ToyNameKeys.ANAL_BEADS,
+                ToyNameKeys.BALL_GAG,
+                ToyNameKeys.DILDO,
+                ToyNameKeys.ROPE,
+            ),
+            toys.mapNotNull { it.nameKey }.toSet()
+        )
+    }
+
     private fun challenge(targetGender: String = "F") = Challenge(
         id = "warmup-1",
         allowSelf = false,

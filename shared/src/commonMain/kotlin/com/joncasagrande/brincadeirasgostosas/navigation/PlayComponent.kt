@@ -220,7 +220,12 @@ class PlayComponent(
             (challenge.allowSelf || actor !== target) &&
         (challenge.toy?.let { requiredToy ->
             availableToys.any { toy ->
-                toy.name == requiredToy.name && toy.isActive.value
+                (
+                    if (requiredToy.nameKey != null)
+                        toy.nameKey == requiredToy.nameKey
+                    else
+                        toy.name == requiredToy.name
+                ) && toy.isActive.value
             }
         } ?: true)
 

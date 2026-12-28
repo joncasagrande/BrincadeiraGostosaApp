@@ -25,11 +25,18 @@ class GameDataStore(
         )
     }
 
-    fun loadToys(): List<Toy> =
-        settings.getStringOrNull(TOYS_KEY)
+    fun loadToys(): List<Toy> {
+        val storedToys = settings.getStringOrNull(TOYS_KEY)
             ?.let { json.decodeFromString<List<StoredToy>>(it) }
-            .orEmpty()
-            .map { it.toToy() }
+
+        if (storedToys == null) {
+            val defaultToys = Toy.defaultToys()
+            saveToys(defaultToys)
+            return defaultToys
+        }
+
+        return storedToys.map(StoredToy::toToy)
+    }
 
     fun saveToys(toys: List<Toy>) {
         settings.putString(
@@ -86,7 +93,10 @@ private data class StoredPlayer(
 
 @Serializable
 private data class StoredToy(
-    val name: String
+    val name: String,
+    val imageKey: String = ToyImage.DEFAULT,
+    val isActive: Boolean = true,
+    val nameKey: String? = null
 )
 
 @Serializable
@@ -98,7 +108,8 @@ private data class StoredChallenge(
     val actorGender: String,
     val targetGender: String,
     val weight: Long,
-    val toyName: String? = null
+    val toyName: String? = null,
+    val toyKey: String? = null
 )
 
 private fun Player.toStoredPlayer() = StoredPlayer(
@@ -115,9 +126,19 @@ private fun StoredPlayer.toPlayer() = Player(
     isActive = androidx.compose.runtime.mutableStateOf(isActive)
 )
 
-private fun Toy.toStoredToy() = StoredToy(name = name)
+private fun Toy.toStoredToy() = StoredToy(
+    name = name,
+    imageKey = imageKey,
+    isActive = isActive.value,
+    nameKey = nameKey
+)
 
-private fun StoredToy.toToy() = Toy(name = name)
+private fun StoredToy.toToy() = Toy(
+    name = name,
+    imageKey = imageKey,
+    isActive = androidx.compose.runtime.mutableStateOf(isActive),
+    nameKey = nameKey
+)
 
 private fun Challenge.toStoredChallenge() = StoredChallenge(
     id = id,
@@ -127,7 +148,8 @@ private fun Challenge.toStoredChallenge() = StoredChallenge(
     actorGender = actorGender,
     targetGender = targetGender,
     weight = weight,
-    toyName = toy?.name
+    toyName = toy?.name,
+    toyKey = toy?.nameKey
 )
 
 private fun StoredChallenge.toChallenge() = Challenge(
@@ -140,5 +162,5 @@ private fun StoredChallenge.toChallenge() = Challenge(
     actorGender = actorGender,
     targetGender = targetGender,
     weight = weight,
-    toy = toyName?.let(::Toy)
+    toy = toyName?.let { Toy(name = it, nameKey = toyKey) }
 )
