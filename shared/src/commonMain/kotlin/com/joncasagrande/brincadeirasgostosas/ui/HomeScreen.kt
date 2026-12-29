@@ -2,7 +2,6 @@ package com.joncasagrande.brincadeirasgostosas.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +12,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,6 +26,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import brincadeirasgostosas.shared.generated.resources.Res
 import brincadeirasgostosas.shared.generated.resources.app_name
+import brincadeirasgostosas.shared.generated.resources.how_to_play
 import brincadeirasgostosas.shared.generated.resources.play_game
 import brincadeirasgostosas.shared.generated.resources.settings
 import com.joncasagrande.brincadeirasgostosas.compose.utils.DEFAULT_PADDING
@@ -32,16 +37,29 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun HomeScreen(component: HomeComponent) {
+    var showTutorial by remember(component) {
+        mutableStateOf(component.shouldShowTutorial)
+    }
+
     HomeView(
         onPlayClick = { component.onEvent(HomeEvents.onPlayClick) },
-        onSettingsClick = { component.onEvent(HomeEvents.onSettingsClick) }
+        onSettingsClick = { component.onEvent(HomeEvents.onSettingsClick) },
+        onHowToPlayClick = { showTutorial = true },
+        showTutorial = showTutorial,
+        onTutorialDismiss = {
+            showTutorial = false
+            component.onTutorialCompleted()
+        }
     )
 }
 
 @Composable
 private fun HomeView(
     onPlayClick: () -> Unit,
-    onSettingsClick: () -> Unit
+    onSettingsClick: () -> Unit,
+    onHowToPlayClick: () -> Unit,
+    showTutorial: Boolean,
+    onTutorialDismiss: () -> Unit
 ){
     Scaffold { paddingValues ->
         Column(
@@ -81,7 +99,15 @@ private fun HomeView(
             ) {
                 Text(stringResource(Res.string.settings), color = MaterialTheme.colorScheme.primary)
             }
+
+            TextButton(onClick = onHowToPlayClick) {
+                Text(stringResource(Res.string.how_to_play))
+            }
         }
+    }
+
+    if (showTutorial) {
+        TutorialDialog(onDismiss = onTutorialDismiss)
     }
 }
 
@@ -90,6 +116,9 @@ private fun HomeView(
 fun HomeScreenPreview() {
     HomeView(
         onPlayClick = {},
-        onSettingsClick = {}
+        onSettingsClick = {},
+        onHowToPlayClick = {},
+        showTutorial = false,
+        onTutorialDismiss = {}
     )
 }

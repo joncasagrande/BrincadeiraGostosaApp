@@ -1,6 +1,15 @@
 <resources>
     <string name="app_name">Brincadeira Gostosa</string>
     <string name="play_game">Play Game</string>
+    <string name="how_to_play">How to play</string>
+    <string name="tutorial_title">Welcome! Here’s how to play</string>
+    <string name="tutorial_step_one">Add at least two active players in Settings → Players. Set each player’s gender and orientation so the game can choose compatible challenges.</string>
+    <string name="tutorial_step_two">Tap Play Game to get a challenge. The app shows who acts and who the challenge is for. Read it together, and only do what everyone is comfortable with—anyone can skip.</string>
+    <string name="tutorial_step_three">Tap Next Challenge on the card for another prompt, or Next Category to move on. The timer starts automatically; change its duration in Settings.</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_back">Back</string>
+    <string name="tutorial_skip">Skip</string>
+    <string name="tutorial_done">Got it</string>
     <string name="settings">Settings</string>
     <string name="back">Back</string>
     <string name="players_list">Players List</string>

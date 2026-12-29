@@ -73,6 +73,13 @@ class GameDataStore(
         settings.putInt(TIMER_DURATION_SECONDS_KEY, durationSeconds)
     }
 
+    fun hasCompletedTutorial(): Boolean =
+        settings.getBoolean(TUTORIAL_COMPLETED_KEY, false)
+
+    fun saveTutorialCompleted() {
+        settings.putBoolean(TUTORIAL_COMPLETED_KEY, true)
+    }
+
     companion object {
         const val DEFAULT_TIMER_DURATION_SECONDS = 30
 
@@ -80,6 +87,7 @@ class GameDataStore(
         private const val TOYS_KEY = "toys"
         private const val CHALLENGES_KEY = "challenges"
         private const val TIMER_DURATION_SECONDS_KEY = "timer_duration_seconds"
+        private const val TUTORIAL_COMPLETED_KEY = "tutorial_completed"
     }
 }
 

@@ -1,6 +1,15 @@
 <resources>
     <string name="app_name">Brincadeira Gostosa</string>
     <string name="play_game">Jogar</string>
+    <string name="how_to_play">Como jogar</string>
+    <string name="tutorial_title">Boas-vindas! Veja como jogar</string>
+    <string name="tutorial_step_one">Adicione pelo menos dois jogadores ativos em Configurações → Jogadores. Defina o gênero e a orientação de cada um para o jogo escolher desafios compatíveis.</string>
+    <string name="tutorial_step_two">Toque em Jogar para receber um desafio. O app mostra quem fará e para quem é o desafio. Leiam juntos e façam apenas o que todos se sentirem confortáveis para fazer — qualquer pessoa pode pular.</string>
+    <string name="tutorial_step_three">Toque em Próximo desafio no cartão para receber outra sugestão ou em Próxima categoria para avançar. O timer começa automaticamente; ajuste a duração em Configurações.</string>
+    <string name="tutorial_next">Próximo</string>
+    <string name="tutorial_back">Voltar</string>
+    <string name="tutorial_skip">Pular</string>
+    <string name="tutorial_done">Entendi</string>
     <string name="settings">Configurações</string>
     <string name="back">Voltar</string>
     <string name="players_list">Lista de jogadores</string>

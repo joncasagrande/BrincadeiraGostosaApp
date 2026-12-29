@@ -21,7 +21,7 @@ class RootComponent(
 
     private val dataStore = GameDataStore()
     private val listPlayer = dataStore.loadPlayers().toMutableList()
-    private val _toys = MutableValue<List<Toy>>(dataStore.loadToys())
+    private val _toys = MutableValue(dataStore.loadToys())
     private val toys: Value<List<Toy>> = _toys
     private var nextActorIndex = 0
     private var timerDurationSeconds = dataStore.loadTimerDurationSeconds()
@@ -62,7 +62,9 @@ class RootComponent(
                 HomeComponent(
                     componentContext = context,
                     onNavigateSettings = { navigation.pushNew(Configuration.Settings) },
-                    onNavigatePlay = { navigation.pushNew(Configuration.Play) }
+                    onNavigatePlay = { navigation.pushNew(Configuration.Play) },
+                    shouldShowTutorial = !dataStore.hasCompletedTutorial(),
+                    saveTutorialCompletion = dataStore::saveTutorialCompleted
                 )
             )
 

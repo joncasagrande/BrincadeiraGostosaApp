@@ -6,8 +6,14 @@ import com.joncasagrande.brincadeirasgostosas.events.HomeEvents
 class HomeComponent(
     componentContext: ComponentContext,
     val onNavigateSettings: () -> Unit,
-    val onNavigatePlay: () -> Unit
+    val onNavigatePlay: () -> Unit,
+    val shouldShowTutorial: Boolean,
+    private val saveTutorialCompletion: () -> Unit
 ) : ComponentContext by componentContext {
+
+    fun onTutorialCompleted() {
+        saveTutorialCompletion()
+    }
 
     fun onEvent(event: HomeEvents) {
         when (event) {
